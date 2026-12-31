@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>体重管理随访评估 · 体重管理</title>
+  <meta name="description" content="体重管理随访评估：填写近期用药与身体状况，约 2 分钟。" />
+  <link rel="icon" href="../../branding-pic/icon.png" />
+  <!-- UI 与首诊评估问卷完全一致：直接引用同一份样式 -->
+  <link rel="stylesheet" href="../Medication-eligibility-assessment/assessment.css" />
+  <link rel="stylesheet" href="../../subpage-spacing.css?v=20261125" />
+  <style>
+    .qb .open-hint { margin: 10px 0 14px; color: #7A858B; font-size: 12px; font-weight: 400; line-height: 21px; }
+    .body-hint { margin: 10px 2px 0; color: #7A858B; font-size: 12px; font-weight: 400; line-height: 20px; }
+    .qb .sync-tip { margin: 12px 0 0; color: #7A858B; font-size: 12px; line-height: 20px; }
+    .qb .open-hint + .ta { margin-top: 0; }
+    /* 「其他」行内补充：原地平滑展开（仅输入框自身的入场动画，
+       不触发页面滚动 / 定位 / 视口变化） */
+    .oth { animation: oth-expand .18s cubic-bezier(.2, .8, .2, 1) both; }
+    @keyframes oth-expand {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: none; }
+    }
+    /* 日期题：始终显示可点击的日历入口 */
+    .date__pick { flex-shrink: 0; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: transparent; color: #009BBF; cursor: pointer; }
+    .date__pick:active { background: #DEF3F7; }
+    .date__pick svg { width: 19px; height: 19px; }
+  </style>
+</head>
+<body data-subpage="Follow-up-assessment">
+  <div class="shell">
+    <div class="phone" id="phone">
+      <header class="topbar" id="topbar">
+        <button class="topbar__back" id="backBtn" aria-label="返回">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="topbar__title" id="topTitle">体重管理随访评估</div>
+        <button class="topbar__more" id="moreBtn" aria-label="更多"><span></span><span></span><span></span></button>
+      </header>
+
+      <!-- 答题进度区（含姓名栏，答题时常驻；结果页隐藏） -->
+      <div class="proghd" id="prog"></div>
+
+      <main class="page" id="view"></main>
+
+      <footer class="paybar" id="paybar"></footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="../../shared.js"></script>
+<script src="../../quiz.js"></script>
+<script src="followup-v2.js?v=23"></script>
+</body>
+</html>

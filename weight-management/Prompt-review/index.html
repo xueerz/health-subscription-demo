@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>随访报告 · 提示词调优工作台</title>
+<style>
+/* ===== 框架布局（对齐 Case-review） ===== */
+:root {
+  --bg-page:#F2F5F6; --stroke:#E1E1E1; --divider:#E8E8E8;
+  --t-title:#1A1A1A; --t-primary:#333333; --t-secondary:#666666; --t-placeholder:#999999;
+  --brand:#009BBF; --brand-focus:#CAECF3; --brand-light:#EDFAFC; --brand-light-active:#DEF3F7; --brand-active:#007C99;
+  --warning:#FF943E; --warning-focus:#FFF2DF;
+  --btn-default-border:#DCDCDC;
+  --radius-small:2px; --radius-default:4px; --radius-large:6px; --radius-card:8px; --radius-panel:12px;
+  --space-card-gap:10px; --space-module-gap:15px;
+  --fs-1:11px; --fs-2:12px; --fs-3:14px; --fs-4:16px; --fs-5:17px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --font:"PingFang SC","HarmonyOS Sans SC","MiSans",-apple-system,"Microsoft YaHei",sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+[hidden] { display:none !important; }
+html, body { font-family:var(--font); color:var(--t-primary); background:var(--bg-page); -webkit-font-smoothing:antialiased; line-height:1.7; }
+body { min-height:100vh; }
+
+.top { background:#FFF; border-bottom:1px solid var(--divider); padding:18px 28px 16px; }
+.top__hd { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.top__t { font-size:20px; font-weight:600; color:var(--t-title); }
+.top__tag { font-size:var(--fs-2); color:var(--brand); background:var(--brand-light); border:1px solid var(--brand-focus); border-radius:999px; padding:2px 12px; }
+.top__d { margin-top:8px; font-size:var(--fs-2); color:var(--t-secondary); line-height:20px; max-width:1100px; }
+.top__d b { color:var(--t-primary); font-weight:600; }
+
+.wrap { display:flex; gap:16px; padding:16px 20px 40px; align-items:flex-start; max-width:1560px; margin:0 auto; }
+.left { flex:0 0 360px; position:sticky; top:16px; max-height:calc(100vh - 32px); overflow-y:auto; scrollbar-width:thin; }
+.right { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; align-items:center; }
+.card { background:#FFF; border-radius:var(--radius-card); }
+.list { padding:8px; }
+.detail { margin-top:12px; }
+
+.list__cap { padding:8px 10px 4px; font-size:var(--fs-2); color:var(--t-placeholder); }
+.p-item { display:flex; align-items:center; gap:10px; width:100%; text-align:left; cursor:pointer; border:none; background:none; font-family:var(--font); border-radius:var(--radius-large); padding:9px 10px; }
+.p-item:hover { background:var(--bg-page); }
+.p-item.is-on { background:var(--brand-light); }
+.p-item__bd { flex:1; min-width:0; }
+.p-item__n { display:block; font-size:var(--fs-3); color:var(--t-primary); line-height:20px; }
+.p-item__t { display:block; font-size:var(--fs-1); color:var(--t-placeholder); line-height:17px; }
+
+.detail__cap { padding:12px 14px 4px; font-size:var(--fs-2); color:var(--t-placeholder); }
+.detail__cap + .kv { margin-top:4px; }
+.kv { padding:2px 14px 10px; }
+.kv__r { display:flex; gap:10px; font-size:var(--fs-2); line-height:21px; padding:4px 0; border-bottom:1px dashed var(--divider); }
+.kv__r:last-child { border-bottom:none; }
+.kv__k { flex:0 0 88px; color:var(--t-placeholder); }
+.kv__v { flex:1; min-width:0; color:var(--t-primary); }
+.kv ul { list-style:none; margin-top:2px; }
+.kv ul li { position:relative; padding-left:14px; font-size:var(--fs-2); color:var(--t-secondary); line-height:20px; }
+.kv ul li::before { content:""; position:absolute; left:2px; top:.7em; width:4px; height:4px; border-radius:50%; background:var(--brand); }
+
+.bar { width:100%; max-width:640px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:#FFF; border-radius:var(--radius-card); padding:10px 12px; margin-bottom:12px; }
+.bar__cap { font-size:var(--fs-1); color:var(--t-placeholder); }
+.seg { display:flex; background:#E3EAEC; border-radius:8px; padding:3px; }
+.seg button { border:none; background:none; cursor:pointer; font-family:var(--font); font-size:var(--fs-2); color:var(--t-secondary); padding:5px 12px; border-radius:6px; }
+.seg button.on { background:#FFF; color:var(--brand); font-weight:600; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+.rerun { margin-left:auto; border:none; cursor:pointer; font-family:var(--font); font-size:var(--fs-2); color:#FFF; background:var(--brand); border-radius:var(--radius-large); padding:7px 14px; }
+.rerun:active { background:var(--brand-active); }
+.pv { font-size:var(--fs-1); color:var(--t-placeholder); }
+
+/* 右侧预览：对齐 demo 手机壳（375px 宽，顶栏 + 内部滚动 + 吸底按钮） */
+.report { flex-shrink:0; width:375px; max-width:100%; height:min(calc(100vh - 140px), 812px); display:flex; flex-direction:column; overflow:hidden; background:var(--bg-page); border-radius:var(--radius-panel); box-shadow:0 0 40px rgba(0,0,0,.08); }
+.pv-topbar { flex-shrink:0; height:44px; display:flex; align-items:center; background:#FFF; padding:0 6px; }
+.pv-topbar svg { width:24px; height:24px; color:var(--t-primary); flex-shrink:0; }
+.pv-topbar span { flex:1; text-align:center; font-size:var(--fs-5); font-weight:600; color:var(--t-title); }
+.pv-topbar i { flex:0 0 32px; }
+.pv-body { flex:1; min-height:0; overflow-y:auto; padding:10px 15px 15px; scrollbar-width:none; }
+.pv-body::-webkit-scrollbar { width:0; height:0; display:none; }
+.pv-paybar { flex-shrink:0; background:#FFF; border-top:1px solid var(--divider); padding:12px 15px; }
+.pvbtn { height:40px; display:flex; align-items:center; justify-content:center; border-radius:var(--radius-large); background:var(--brand); color:#FFF; font-size:var(--fs-4); font-weight:600; }
+
+@keyframes viewIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+.view-in { animation:viewIn .26s var(--ease); }
+
+/* ===== 报告模块（同线上随访报告页） ===== */
+.hero { border-radius:var(--radius-card); padding:15px; background:#FFF; }
+.hero__hd { display:flex; align-items:center; gap:10px; }
+.hero__avatar { display:block; flex:0 0 46px; width:46px; height:46px; border-radius:50%; object-fit:cover; }
+.hero__identity { flex:1; min-width:0; }
+.hero__name { display:block; font-size:16px; font-weight:500; color:var(--t-primary); line-height:24px; }
+.hero__meta { display:flex; flex-wrap:wrap; align-items:center; margin-top:4px; font-size:12px; color:var(--t-placeholder); line-height:18px; }
+.hero__meta-field { display:inline-flex; align-items:center; white-space:nowrap; }
+.hero__meta-field + .hero__meta-field::before { content:""; flex:0 0 1px; width:1px; height:10px; margin:0 5px; background:#DCDCDC; }
+.grade { --grade-color:#66D089; margin-top:18px; }
+.grade[data-level="1"] { --grade-color:#4AC4D3; }
+.grade[data-level="3"] { --grade-color:#FFA760; }
+.grade__h { display:block; font-size:15px; line-height:21px; color:#333333; font-weight:400; }
+.grade__bar { display:flex; gap:5px; margin-top:10px; }
+.grade__bar i { position:relative; flex:1; height:8px; color:var(--grade-color); }
+.grade__bar i:first-child { border-radius:4px 0 0 4px; background:#4AC4D3; }
+.grade__bar i:nth-child(2) { background:#66D089; }
+.grade__bar i:last-child { border-radius:0 4px 4px 0; background:linear-gradient(90deg, #FFB760, #FFA760); }
+.grade__pointer { position:absolute; left:50%; top:-5px; transform:translateX(-50%); width:12px; height:11px; display:block; }
+.grade__ax { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin-top:6px; }
+.grade__ax span { text-align:center; font-size:12px; color:var(--t-placeholder); line-height:15px; }
+.grade__ax span.is-on { color:var(--grade-color); }
+.hero__hint { display:block; margin-top:10px; font-size:var(--fs-3); line-height:23px; color:var(--t-secondary); text-align:left; }
+
+.mod { margin-top:var(--space-card-gap); overflow:hidden; }
+.mod__h { display:flex; align-items:center; gap:9px; width:100%; font-family:var(--font); text-align:left; background:none; border:none; padding:12px 15px; }
+.mod__no { flex-shrink:0; font-size:12px; font-weight:500; letter-spacing:.04em; color:#FFF; background:var(--brand); border-radius:var(--radius-small); padding:2px 6px; line-height:1.5; }
+.mod__t { flex:1; min-width:0; font-size:15px; font-weight:600; color:var(--t-title); line-height:22px; }
+.mod__b-in { padding:0 15px 15px; }
+.mod__b-in p { font-size:var(--fs-3); line-height:24px; color:var(--t-secondary); }
+.mod__b-in > * + * { margin-top:10px; }
+
+.ul { list-style:none; }
+.ul li { position:relative; padding-left:16px; font-size:var(--fs-3); color:var(--t-secondary); line-height:24px; }
+.ul li + li { margin-top:2px; }
+.ul li::before { content:""; position:absolute; left:4px; top:.72em; width:4px; height:4px; border-radius:50%; background:var(--brand); }
+.hl { font-style:normal; color:var(--brand); }
+
+.notice { margin-top:var(--space-card-gap); display:flex; gap:12px; align-items:flex-start; background:var(--brand-light); border:1px solid var(--brand-focus); border-radius:var(--radius-card); padding:14px 15px; }
+.notice__ico { flex:0 0 34px; width:34px; height:34px; border-radius:50%; background:var(--brand-focus); color:var(--brand); display:flex; align-items:center; justify-content:center; }
+.notice__ico svg { width:18px; height:18px; display:block; }
+.notice__bd { flex:1; min-width:0; }
+.notice__bd p { font-size:var(--fs-3); line-height:23px; color:var(--t-primary); }
+.notice__bd p + p { margin-top:8px; }
+
+.quit { position:relative; margin-top:var(--space-card-gap); display:flex; gap:12px; align-items:flex-start; background:#FFF6E7; border-radius:var(--radius-card); padding:14px 15px; }
+.quit__ico { flex:0 0 34px; width:34px; height:34px; border-radius:50%; background:#FFE7C7; color:var(--warning); display:flex; align-items:center; justify-content:center; }
+.quit__ico svg { width:19px; height:19px; display:block; }
+.quit__bd { flex:1; min-width:0; }
+.quit__bd > b { display:block; font-size:14px; font-weight:600; color:var(--warning); line-height:20px; margin-bottom:4px; }
+.quit__tx { font-size:13px; line-height:22px; color:var(--t-secondary); }
+.quit__x { position:absolute; top:8px; right:8px; width:28px; height:28px; display:flex; align-items:center; justify-content:center; border:none; background:none; color:var(--t-placeholder); cursor:pointer; border-radius:50%; }
+.quit__x svg { width:16px; height:16px; }
+.quit__x:active { background:#FFE7C7; }
+
+/* 访问码输入（分享链接用：401 时弹出，确认后自动重试） */
+.code-gate { position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; z-index:400; }
+.code-gate__box { width:300px; background:#FFF; border-radius:var(--radius-panel); padding:20px 18px; }
+.code-gate__t { font-size:15px; font-weight:600; color:var(--t-title); }
+.code-gate__d { margin:6px 0 12px; font-size:var(--fs-2); color:var(--t-secondary); }
+#codeInput { width:100%; height:36px; border:1px solid var(--stroke); border-radius:var(--radius-large); padding:0 10px; font-size:var(--fs-3); margin-bottom:12px; }
+.code-gate__btns { text-align:right; }
+#codeOk { border:none; background:var(--brand); color:#FFF; border-radius:var(--radius-large); padding:7px 18px; font-size:var(--fs-2); cursor:pointer; }
+
+.toast { position:fixed; left:50%; bottom:40px; transform:translateX(-50%) translateY(8px); background:rgba(26,26,26,.88); color:#FFF; font-family:var(--font); font-size:var(--fs-2); padding:10px 16px; border-radius:var(--radius-panel); z-index:300; opacity:0; transition:opacity .22s var(--ease), transform .22s var(--ease); max-width:84vw; text-align:center; line-height:17px; }
+.toast.is-show { opacity:1; transform:translateX(-50%) translateY(0); }
+@media (max-width:900px) { .wrap { flex-direction:column; } .left { position:static; max-height:none; flex:1 1 auto; width:100%; } }
+@media (prefers-reduced-motion:reduce) { * { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top__hd">
+    <span class="top__t">随访评估报告 · 提示词调优工作台</span>
+    <span class="top__tag" id="pv">提示词加载中…</span>
+  </div>
+  <p class="top__d"><b>说明：</b>左侧为 <b>10 位模拟画像</b>，每位含<b>首诊档案数据</b>（起始体重、药物、剂量、治疗周数）与一套<b>随访问卷答案</b>——组合覆盖四种主观感受、三档不适程度、三种持续状态、症状类型与近期健康事件的各种可能（C10 为漏针/晚打临时卡触发示例）。右侧报告由 <b>prompts/followup-report.json</b> 提示词驱动：模板秒出，DeepSeek 生成后整页替换。改提示词保存后自动热更新并重新生成当前画像；接口走 DeepSeek 官方 <b>deepseek-flash</b>（非思考模式）。本页仅用于内部调优，不构成医疗建议。</p>
+</header>
+
+<div class="wrap">
+  <aside class="left">
+    <div class="card list" id="pList"><div class="list__cap">画像用户（点击切换）</div></div>
+    <div class="card detail" id="pDetail"></div>
+  </aside>
+  <main class="right">
+    <div class="bar">
+      <span class="bar__cap">模式</span>
+      <div class="seg" id="modeSeg">
+        <button type="button" class="on" data-m="renewal">续药报告</button>
+        <button type="button" data-m="daily">日常报告</button>
+      </div>
+      <button type="button" class="rerun" id="rerunBtn">重新生成 AI</button>
+    </div>
+    <div class="report">
+      <div class="pv-topbar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>随访评估报告</span><i></i></div>
+      <div class="pv-body" id="view"></div>
+      <footer class="pv-paybar" aria-hidden="true"><div class="pvbtn">返回主页</div></footer>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" hidden></div>
+<div class="code-gate" id="codeGate" hidden>
+  <div class="code-gate__box">
+    <p class="code-gate__t">AI 生成需要访问码</p>
+    <p class="code-gate__d">请输入邀请方提供的访问码（每次生成都会校验）</p>
+    <input id="codeInput" type="text" placeholder="请输入访问码" autocomplete="off" />
+    <div class="code-gate__btns"><button id="codeOk" type="button">确认</button></div>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* =====================================================================
+   随访评估报告 · 提示词调优工作台
+   ---------------------------------------------------------------------
+   框架对齐 Case-review（左侧画像数据 + 右侧报告）；
+   报告渲染、提示词加载、AI 生成与线上 Followup-report 页同源：
+   prompts/followup-report.json 驱动（模板 + DeepSeek 覆盖层）。
+   ===================================================================== */
+var PROMPT_URL = '../../prompts/followup-report.json';
+
+/* ===== 内置默认（与 prompts/followup-report.json 对应，JSON 缺字段时兜底） ===== */
+var DEF = {
+  api: {
+    enabled: true,
+    style: 'openai',
+    url: '/api/report',
+    key_enc: '',
+    model: 'deepseek-flash',
+    max_tokens: 8192,
+    thinking: 'disabled',
+    timeout_ms: 120000
+  },
+  rules: {
+    axis: ['建议增加剂量', '维持当前剂量', '需要面诊评估'],
+    stages: ['适应期', '调整期', '维持期', '减量期', '停药随访期'],
+    stage_weeks: [4, 12, 24, 48],
+    speed: { fast_after_weeks: 4, fast_gt_kg_per_week: 1.5, labels: ['正常', '偏快'] },
+    level_alias: { '严重不适，已经影响进食或日常生活': '已经影响进食或日常生活' }
+  },
+  copy: {
+    hero: {
+      grade_title: '续药建议 [{axis}]',
+      hint: {
+        face: '本次随访提示有需要医生当面确认的情况，线上暂不调整方案。可以先线上咨询，或直接预约面诊，由医生评估后再继续。',
+        hold: '本周期减重速度偏快，且不适反应仍在持续，建议先维持当前剂量，等身体适应、情况稳定后再由医生评估调整。',
+        up: '本周期整体情况稳定，建议在医生指导下进入下一剂量阶段，继续按计划治疗。'
+      }
+    },
+    speed: {
+      lead: '第 {weeks} 周的阶段评估：',
+      line: '体重从 {startW}kg 到现在的 {w}kg，累计减重 {lost}kg（{pct}%），{weeklySummary}',
+      feel: {
+        '满意': '这 {weeks} 周以来，你的每一点进步都离不开自己的坚持和努力。医生的建议为你提供了专业的方向，而真正一步步把计划落实到生活中的，是一直认真坚持的你。',
+        '觉得有点慢': '你觉得节奏有点慢——减重本来就不是匀速下降的，饮食、活动量和水分的波动都会影响数字，身体正在适应新的状态。你做的每一份努力都在积累，医生也会结合你的食欲反应和近期变化，判断下一阶段怎么走。',
+        '觉得太快': '你担心掉得太快——先照顾好自己：三餐吃够、蛋白质留足，出现乏力、头晕随时记下来。节奏的事交给医生确认，你只管把身体照顾好。',
+        '不确定': '还拿不准效果也没关系——从起点到现在，数字记录着你实实在在的变化。复诊时医生会带你把这条曲线看明白，你会更有底。'
+      }
+    },
+    adverse: {
+      none: { lead: '本周期没有出现不适。', item: '身体和目前的方案相处得不错，继续保持规律作息和每周记录。' },
+      level: {
+        '轻微不适': '你提到有些轻微不适，我们会结合持续时间和进食情况一起判断，多数早期反应会随着身体适应慢慢减轻。',
+        '明显不适，但可以忍受': '你提到不适比较明显但仍可以忍受，我们会结合持续时间和进食情况判断当前剂量是否需要多维持一段时间。',
+        '已经影响进食或日常生活': '听起来这段时间不适已经影响到进食或日常生活，这需要认真对待。我们已经把情况提交给医生重点确认；在医生回复前，请不要自行加量、减量或停药。',
+        '有轻微不适已经缓解': '你提到刚开始有些小反应，现在已经缓过来了——早期这类反应，多数会随着身体适应慢慢消失。',
+        '有轻微不适且持续至今': '你提到身体持续有些不舒服，这种情况我们很重视。医生会结合不适持续的时间和你的进食情况，判断当前剂量是否需要多维持一段时间再调整。',
+        '明显不适已经影响吃饭或日常活动': '听起来这段时间你不太好受，不适已经影响到吃饭和日常生活，这需要认真对待。我们已经把情况提交给医生重点确认，医生会评估是否调整剂量，以便身体更好地适应；在医生回复前，请不要自行加量、减量或停药。'
+      },
+      duration_line: '不适持续情况：{duration}。',
+      symptoms: {
+        '反胃/恶心': { short: '反胃恶心', advice: '少量多餐、放慢进食速度，避开油腻和过甜' },
+        '呕吐': { short: '呕吐', advice: '先小口多次补水，不恶心后再从少量清淡食物开始' },
+        '腹胀、反酸、爱打嗝': { short: '腹胀反酸', advice: '避免吃太饱，睡前 3 小时不进食，少喝碳酸饮料' },
+        '腹泻': { short: '腹泻', advice: '注意补充水分，少吃油腻和生冷；需要止泻药先咨询医生' },
+        '便秘': { short: '便秘', advice: '每天足量饮水，多吃蔬菜和全谷物，保持规律活动' },
+        '乏力、头晕': { short: '乏力头晕', advice: '三餐吃够、每餐留蛋白质，起身动作放慢' },
+        '心慌、感觉心跳变快': { short: '心慌', advice: '出现时先坐下休息、慢慢深呼吸，记下时间和当时状态；减少咖啡和浓茶' }
+      },
+      single: '为了缓解{s}的症状，可以{ad}；多数不适会随着身体逐渐适应而减轻。',
+      multi: {
+        open: '本周期的不适主要有{names}。',
+        first: '针对{s}，可以{ad}；',
+        mid: '要缓解{s}，可以{ad}；',
+        last: '同时，{ad}，帮助缓解{s}。',
+        close: '多数不适会随着身体逐渐适应而减轻。',
+        names_join: { two: '{a}和{b}', many_sep: '、', many_last_join: '和' }
+      },
+      other: { with_text: '{other}——已一并交给医生确认。', plain: '已一并交给医生确认。' }
+    },
+    quit: {
+      title: '想暂停用药？先和医生聊聊',
+      body: '自行停药可能导致食欲恢复、体重反弹，影响后续减重效果。建议先与医生沟通，科学调整用药方案。'
+    },
+    diet: {
+      lead: [
+        '适应期肠胃还在适应，饮食以清淡、好消化为主：',
+        '调整期食欲波动明显，饮食重点是「吃得少也吃得好」：',
+        '维持期体重趋于平稳，饮食上保肌肉、稳节奏：',
+        '减量期进入剂量调整，饮食重点是稳住体重、巩固习惯：',
+        '停药随访期重点是长期维持，把饮食节奏固定下来：'
+      ],
+      items: [
+        { title: '蛋白质优先', body: '每餐有蛋、奶、瘦肉或豆制品，帮助保住肌肉量。' },
+        { title: '少量多餐', body: '食欲下降期尤其重要，不用硬撑一顿吃够。' },
+        { title: '补足微量元素', body: '控制饮食的同时注意铁、钙和 B 族维生素的摄入，多吃深色蔬菜和全谷物。',
+          body_from_stage: 1, body_alt: '减重会带来铁、钙、B 族维生素和维生素 D 的流失，优先从食物补（深色蔬菜、全谷物、奶制品），必要时可以用复合营养补剂。' },
+        { title: '足量饮水', body: '每天 1500–2000ml，便秘和乏力都会改善。' }
+      ]
+    },
+    stage: {
+      line: '减重一般会经历五个阶段，点一点看看每个阶段要做什么：',
+      stages: [
+        { name: '适应期', desc: '这是身体刚开始接触药物的阶段——它需要一点时间来适应新的节奏。这段时间先不追求减重速度，重点观察胃口、进食量和身体感受：轻微的恶心或没胃口，多数会随着身体适应慢慢减轻。三餐清淡好消化、蛋白质留足，把每天的感受记录下来，有任何不舒服都可以随时找我们聊聊。' },
+        { name: '调整期', desc: '这个阶段，医生正根据你的用药反应和减重效果，逐步确定适合你的剂量。剂量调整期间身体可能会有一些小波动，这是正常的过程——请按医嘱使用，不要因为着急而自行加减。你记录的食欲和体重变化，会帮医生把方案调得更贴合你。' },
+        { name: '维持期', desc: '医生已经确定了现阶段适合你的剂量，接下来按这个剂量稳定用药就好。体重仍可能继续下降，也可能会有一小段时间不变——减重本来就不是匀速下降的，别因为数字暂时停住而着急。保持每餐蛋白质、足量饮水和规律活动，让身体稳稳地往前走。' },
+        { name: '减量期', desc: '医生会和你商定把剂量慢慢调低——这不是放松管理，而是帮身体平稳过渡到新的阶段。调低之后，我们一起观察食欲和体重的变化：如果食欲明显回来、或体重回升比较快，及时记下来告诉我们，医生会帮你把方案调整得更合适。' },
+        { name: '停药随访期', desc: '已经完成治疗、顺利停药，接下来的重点是长期维持。继续记录体重、保持养成的饮食和活动习惯，按约定时间复诊。停药后体重有些小波动不必焦虑，这不是失败——我们会一直在，陪你把来之不易的成果稳稳保持住。' }
+      ]
+    },
+    sync_notice: {
+      p1: '你的问卷信息会同步给医生和护士，医生会评估并给出下一阶段方案建议。如有疑问或不适，可以咨询护士。'
+    },
+    disclaimer: '本页内容基于你填写的问卷与已关联的健康数据生成，为初步评估建议，不构成诊断和处方。'
+  }
+};
+
+var P = null;
+var aiState = { key: null, overlay: null, seq: 0 };
+
+/* ===== AI 结果缓存：预生成种子(ai-overlays.json) + 本地缓存(localStorage) =====
+   目的：浏览画像时直接使用已生成的报告，不现场调用 AI、不重渲染跳页。
+   缓存键含提示词版本——版本号变化后旧缓存自动失效；「重新生成 AI」清除当前画像缓存并强制重调。 */
+var CACHE_LS_KEY = 'zzPromptReviewOverlayCache';
+var seedCache = { loaded: false, overlays: {} };
+function currentPromptVersion() { return (T('meta') || {}).version || '0'; }
+function updatePvLabel() {
+  var pv = document.getElementById('pv');
+  if (pv) pv.textContent = '提示词 v' + currentPromptVersion() + ' · ' + ((T('api') || {}).model || '');
+}
+function cacheKeyOf(persona) { return persona.id + '|' + state.mode + '|' + currentPromptVersion(); }
+function cacheGet(key) {
+  try {
+    var ls = JSON.parse(localStorage.getItem(CACHE_LS_KEY) || '{}');
+    if (ls[key] && ls[key].v === currentPromptVersion() && ls[key].overlay) return ls[key].overlay;
+  } catch (e) {}
+  var se = seedCache.overlays[key];
+  if (se && se.v === currentPromptVersion() && se.overlay) return se.overlay;
+  return null;
+}
+function cacheSet(key, overlay) {
+  try {
+    var ls = JSON.parse(localStorage.getItem(CACHE_LS_KEY) || '{}');
+    ls[key] = { v: currentPromptVersion(), overlay: overlay, at: Date.now() };
+    localStorage.setItem(CACHE_LS_KEY, JSON.stringify(ls));
+  } catch (e) {}
+}
+function cacheClear(key) {
+  try {
+    var ls = JSON.parse(localStorage.getItem(CACHE_LS_KEY) || '{}');
+    delete ls[key];
+    localStorage.setItem(CACHE_LS_KEY, JSON.stringify(ls));
+  } catch (e) {}
+}
+function fetchSeed() {
+  fetch('ai-overlays.json', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (d) {
+      seedCache.overlays = d.overlays || {};
+      seedCache.loaded = true;
+      try {
+        /* 清掉与当前提示词版本不符的历史缓存（旧版结果不再展示） */
+        var ls = JSON.parse(localStorage.getItem(CACHE_LS_KEY) || '{}');
+        var v = currentPromptVersion();
+        Object.keys(ls).forEach(function (k) { if (ls[k].v !== v) delete ls[k]; });
+        localStorage.setItem(CACHE_LS_KEY, JSON.stringify(ls));
+      } catch (e) {}
+      render();
+    })
+    .catch(function () { seedCache.loaded = true; });
+}
+
+/* ===== 访问码（分享链接）：401 时弹出输入框，确认后自动重试 ===== */
+var codeRetry = null;
+function showCodeGate(cb) {
+  codeRetry = cb;
+  var g = document.getElementById('codeGate');
+  if (!g) return;
+  g.hidden = false;
+  var i = document.getElementById('codeInput');
+  try { i.value = localStorage.getItem('zzShareCode') || ''; } catch (e) {}
+  setTimeout(function () { i.focus(); }, 50);
+}
+(function bindCodeGate() {
+  var g = document.getElementById('codeGate');
+  if (!g) return;
+  function ok() {
+    var i = document.getElementById('codeInput');
+    var v = (i.value || '').trim();
+    if (!v) { i.focus(); return; }
+    try { localStorage.setItem('zzShareCode', v); } catch (e) {}
+    g.hidden = true;
+    var cb = codeRetry; codeRetry = null;
+    if (cb) cb();
+  }
+  document.getElementById('codeOk').addEventListener('click', ok);
+  document.getElementById('codeInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') ok(); });
+})();
+function walk(root, ks) {
+  var o = root;
+  for (var i = 0; i < ks.length; i++) { if (o == null) return undefined; o = o[ks[i]]; }
+  return o;
+}
+function T(path) {
+  var ks = path.split('.');
+  var ov = walk(aiState.overlay, ks);
+  if (ov != null) return ov;
+  return walk(P || DEF, ks);
+}
+function fill(tpl, v) {
+  return String(tpl == null ? '' : tpl).replace(/\{(\w+)\}/g, function (m, k) {
+    return v[k] != null ? v[k] : m;
+  });
+}
+function deepMerge(dst, src) {
+  for (var k in src) {
+    if (!Object.prototype.hasOwnProperty.call(src, k)) continue;
+    var v = src[k];
+    if (v && typeof v === 'object' && !Array.isArray(v) && dst[k] && typeof dst[k] === 'object' && !Array.isArray(dst[k])) deepMerge(dst[k], v);
+    else dst[k] = v;
+  }
+}
+var lastPromptRaw = null;
+function loadPrompt(onChange) {
+  fetch(PROMPT_URL + '?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+    .then(function (txt) {
+      if (txt === lastPromptRaw) return;
+      var j;
+      try { j = JSON.parse(txt); } catch (e) { toast('提示词 JSON 有误，暂用上一版'); return; }
+      lastPromptRaw = txt;
+      deepMerge(DEF, j); P = DEF;
+      if (onChange) onChange();
+    })
+    .catch(function () { if (!P) P = DEF; });
+}
+
+/* ===== 画像数据：首诊档案 + 随访问卷（覆盖问卷各种可能） ===== */
+var PERSONAS = [
+/* ---------- C1 · up ---------- */
+{ id: 'C1', name: '陈晓萌', tag: '26 岁 · 满意 · 无不适 · 偏慢', gender: '女', age: 26,
+  first: { startW: 72.0, weeks: 8, drug: '司美格鲁肽', dose: '0.5 mg' , lastW: 69.8 },
+  key: ['26 岁女性，首诊体重 72kg，无确诊慢病', '司美格鲁肽 0.5mg 起始，耐受良好', '画像要点：依从性好、作息规律，减重速度偏慢的对照画像'],
+  quiz: { w: 68.4, c: 82, appetite: '维持3-5天', dis: ['没有不适'], disLevel: '', disDuration: '', effect: '满意',
+    health: ['以上都没有'], dietHabits: ['三餐规律，按时吃饭', '喜欢吃蔬菜、水果'], lifeHabits: ['每周规律运动 3 次以上'], open: '', ex: {} } },
+/* ---------- C2 · hold ---------- */
+{ id: 'C2', name: '李蔓', tag: '32 岁 · 满意 · 反胃持续 · 过快', gender: '女', age: 32,
+  first: { startW: 78.5, weeks: 8, drug: '替尔泊肽', dose: '10 mg' , lastW: 73.9 },
+  key: ['32 岁女性，首诊体重 78.5kg，替尔泊肽已递增至 10mg', '首月后周均需填写第五周起始体重后计算', '画像要点：效果好但不耐受，反胃持续至今，是「维持剂量」的典型画像'],
+  quiz: { w: 71.6, c: 88.5, appetite: '维持一整周', dis: ['反胃/恶心'], disLevel: '轻微不适', disDuration: '一直持续到现在', effect: '满意',
+    health: ['以上都没有'], dietHabits: ['经常吃外卖或在外就餐', '经常喝含糖饮料'], lifeHabits: ['每天久坐超过 6 小时', '经常熬夜或睡不到6小时'], open: '', ex: {} } },
+/* ---------- C3 · face 严重不适 ---------- */
+{ id: 'C3', name: '张惟', tag: '41 岁 · 觉得太快 · 严重不适', gender: '男', age: 41,
+  first: { startW: 88.0, weeks: 12, drug: '替尔泊肽', dose: '7.5 mg' , lastW: 81.5 },
+  key: ['41 岁男性，首诊体重 88kg，替尔泊肽 7.5mg', '近期连日反胃呕吐伴乏力头晕，影响进食', '画像要点：「需要面诊评估」——不适程度达到影响生活的画像'],
+  quiz: { w: 79.2, c: 98, appetite: '维持一整周', dis: ['反胃/恶心', '呕吐', '乏力、头晕'], disLevel: '严重不适，已经影响进食或日常生活', disDuration: '断断续续，时好时坏', effect: '觉得太快',
+    health: ['以上都没有'], dietHabits: ['经常吃外卖或在外就餐'], lifeHabits: ['经常熬夜或睡不到6小时', '平时喝水少，经常忘'], open: '', ex: {} } },
+/* ---------- C4 · face 新用药 ---------- */
+{ id: 'C4', name: '王蔓芝', tag: '35 岁 · 有点慢 · 新服优甲乐', gender: '女', age: 35,
+  first: { startW: 70.5, weeks: 16, drug: '替尔泊肽', dose: '5 mg' , lastW: 67.9 },
+  key: ['35 岁女性，首诊体重 70.5kg，替尔泊肽 5mg 维持中', '甲状腺功能减退，新开始服用左甲状腺素钠', '画像要点：「需要面诊评估」——新增药物需医生核对相互作用的画像'],
+  quiz: { w: 66.8, c: 78, appetite: '维持1到2天', dis: ['腹胀、反酸、爱打嗝'], disLevel: '明显不适，但可以忍受', disDuration: '断断续续，时好时坏', effect: '觉得有点慢',
+    health: ['开始服用新药或调整了原有药物'], dietHabits: ['喜欢吃肉蛋奶或豆制品', '经常吃蛋糕、甜点或油炸食品'], lifeHabits: ['入睡困难，容易醒或多梦'], open: '', ex: { medOther: '优甲乐（左甲状腺素钠），每天早餐前一片' } } },
+/* ---------- C5 · face 就医 ---------- */
+{ id: 'C5', name: '刘舟', tag: '38 岁 · 不确定 · 就医查出异常', gender: '男', age: 38,
+  first: { startW: 92.0, weeks: 20, drug: '司美格鲁肽', dose: '1.0 mg' , lastW: 86.9 },
+  key: ['38 岁男性，首诊体重 92kg，司美格鲁肽 1.0mg', '近期单位体检，肝功能指标波动', '画像要点：「需要面诊评估」——新就医 / 新查出疾病的画像'],
+  quiz: { w: 85.1, c: 96, appetite: '维持3-5天', dis: ['腹泻'], disLevel: '轻微不适', disDuration: '开始几天出现过，现已缓解', effect: '不确定',
+    health: ['刚就医、住院或查出了新的疾病'], dietHabits: ['经常吃宵夜', '经常饮酒或应酬多'], lifeHabits: ['每天久坐超过 6 小时', '有吸烟习惯'], open: '', ex: { dxOther: '单位体检查出转氨酶偏高，医生建议一个月后复查肝功能' } } },
+/* ---------- C6 · face 备孕 ---------- */
+{ id: 'C6', name: '吴岚', tag: '29 岁 · 满意 · 备孕中', gender: '女', age: 29,
+  first: { startW: 66.8, weeks: 6, drug: '司美格鲁肽', dose: '0.5 mg' , lastW: 65.6 },
+  key: ['29 岁女性，首诊体重 66.8kg，司美格鲁肽 0.5mg', '本月开始备孕，已停避孕措施', '画像要点：「需要面诊评估」——备孕 / 怀孕 / 哺乳期必须转线下评估的画像'],
+  quiz: { w: 64.1, c: 76, appetite: '维持1到2天', dis: ['反胃/恶心'], disLevel: '轻微不适', disDuration: '开始几天出现过，现已缓解', effect: '满意',
+    health: ['备孕、怀孕或处于哺乳期'], dietHabits: ['三餐规律，按时吃饭', '会适当补充营养补剂'], lifeHabits: ['每周规律运动 3 次以上'], open: '', ex: {} } },
+/* ---------- C7 · up 觉得太快 ---------- */
+{ id: 'C7', name: '郑柔', tag: '45 岁 · 觉得太快 · 心慌已缓解', gender: '女', age: 45,
+  first: { startW: 68.0, weeks: 8, drug: '替尔泊肽', dose: '5 mg' , lastW: 64.9 },
+  key: ['45 岁女性，首诊体重 68kg，替尔泊肽 5mg', '减重速度需结合周均变化判断，一度心慌', '画像要点：主观「觉得太快」+ 已缓解心悸的安抚型画像'],
+  quiz: { w: 62.3, c: 74, appetite: '维持3-5天', dis: ['心慌、感觉心跳变快'], disLevel: '轻微不适', disDuration: '开始几天出现过，现已缓解', effect: '觉得太快',
+    health: ['以上都没有'], dietHabits: ['喜欢吃肉蛋奶或豆制品'], lifeHabits: ['每周规律运动 3 次以上', '入睡困难，容易醒或多梦'], open: '', ex: {} } },
+/* ---------- C8 · up 适应期 ---------- */
+{ id: 'C8', name: '孙岩', tag: '33 岁 · 大基数 · 有点慢 · 适应期', gender: '男', age: 33,
+  first: { startW: 96.0, weeks: 4, drug: '替尔泊肽', dose: '2.5 mg' },
+  key: ['33 岁男性，首诊体重 96kg（大基数），替尔泊肽 2.5mg 起始', '尚在适应期，食欲下降不明显', '画像要点：适应期 + 大基数 + 主观觉得慢的预期管理画像'],
+  quiz: { w: 93.5, c: 104, appetite: '食欲下降不明显', dis: ['没有不适'], disLevel: '', disDuration: '', effect: '觉得有点慢',
+    health: ['以上都没有'], dietHabits: ['经常吃外卖或在外就餐', '经常吃宵夜'], lifeHabits: ['每天久坐超过 6 小时'], open: '', ex: {} } },
+/* ---------- C9 · up 不确定 + 其他症状 ---------- */
+{ id: 'C9', name: '周叙', tag: '52 岁 · 不确定 · 便秘 / 过敏 / 抽筋', gender: '女', age: 52,
+  first: { startW: 75.0, weeks: 24, drug: '司美格鲁肽', dose: '1.0 mg' , lastW: 72.6 },
+  key: ['52 岁女性，首诊体重 75kg，司美格鲁肽 1.0mg 维持', '便秘与皮肤敏感反复，夜间小腿偶有抽筋', '画像要点：体重变化较小，兼有「其他」自定义补全；速度按第五周起始记录计算'],
+  quiz: { w: 71.4, c: 86, appetite: '维持1到2天', dis: ['便秘', '皮肤过敏/起疹', '其他'], disLevel: '轻微不适', disDuration: '断断续续，时好时坏', effect: '不确定',
+    health: ['以上都没有'], dietHabits: ['喜欢吃蔬菜、水果', '平时喝水少，经常忘' ], lifeHabits: ['每天久坐超过 6 小时', '经常熬夜或睡不到6小时'], open: '最近运动量比之前少了，因为膝盖有点不舒服。', ex: { disOther: '晚上小腿抽筋，大概一周两三次' } } },
+/* ---------- C10 · 漏针/晚找示例（临时卡触发） ---------- */
+{ id: 'C10', name: '韩雨桐', tag: '36 岁 · 速度正常 · 漏针晚打示例', gender: '女', age: 36,
+  first: { startW: 74.2, weeks: 12, drug: '替尔泊肽', dose: '7.5 mg', lastW: 70.4 },
+  key: ['36 岁女性，首诊体重 74.2kg，替尔泊肽 7.5mg', '出差漏带药物，一针晚两天才补打', '画像要点：补充信息提到漏针/晚打的情况；主观满意、速度判定正常'],
+  quiz: { w: 69.7, c: 84, appetite: '维持3-5天', dis: ['便秘'], disLevel: '轻微不适', disDuration: '断断续续，时好时坏', effect: '满意',
+    health: ['以上都没有'], dietHabits: ['三餐规律，按时吃饭', '喜欢吃蔬菜、水果'], lifeHabits: ['每周规律运动 3 次以上'], open: '上个月出差有一针忘带了，晚打了两天才补上，其余都按原时间打的。', ex: {} } }
+];
+
+/* 下列体重轨迹均为AI效果验证专用的虚构数据，不是真实患者记录。 */
+var TEST_WEEK5_WEIGHTS = { C1: 70.4, C2: 77.8, C3: 85.6, C4: 69.0, C5: 89.0, C6: 66.2, C7: 65.9, C9: 73.8, C10: 72.9 };
+function buildTestWeightHistory(persona) {
+  var f = persona.first;
+  f.simulated = true;
+  f.weightHistory = [{ treatmentWeeks: 0, label: '治疗起始', weight: f.startW }];
+  if (f.week5StartW == null || f.weeks <= 4) { f.weightHistory.push({ treatmentWeeks: f.weeks, label: '本次随访', weight: persona.quiz.w }); return; }
+  var lastWeek = Math.max(5, f.weeks - 2), anchors = [{ week: 4, weight: f.week5StartW }];
+  if (f.lastW != null && lastWeek < f.weeks) anchors.push({ week: lastWeek, weight: f.lastW });
+  anchors.push({ week: f.weeks, weight: persona.quiz.w });
+  for (var week = 4; week <= f.weeks; week++) {
+    var segment = 0;
+    while (segment + 1 < anchors.length - 1 && week > anchors[segment + 1].week) segment++;
+    var a = anchors[segment], b = anchors[segment + 1];
+    var weight = a.weight + (b.weight - a.weight) * (week - a.week) / (b.week - a.week);
+    f.weightHistory.push({ treatmentWeeks: week, label: week === 4 ? '第五周起始' : (week === f.weeks ? '本次随访' : '治疗满' + week + '周'), weight: Number(weight.toFixed(1)) });
+  }
+}
+PERSONAS.forEach(function(persona) { if (Object.prototype.hasOwnProperty.call(TEST_WEEK5_WEIGHTS, persona.id)) persona.first.week5StartW = TEST_WEEK5_WEIGHTS[persona.id]; buildTestWeightHistory(persona); });
+
+var state = { cur: 0, mode: 'renewal' };
+var PREFILL = null;
+var stageSel = 0;
+
+function toastEl() { return document.getElementById('toast'); }
+var toastT;
+function toast(msg) {
+  var el = toastEl();
+  el.hidden = false; el.textContent = msg; el.classList.add('is-show');
+  clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove('is-show'); }, 2000);
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+/* ===== 客观口径（三档分流已取消，仅保留速度/阶段计算） ===== */
+function stageIdx() {
+  var th = T('rules.stage_weeks') || DEF.rules.stage_weeks;
+  var w = PREFILL.weeks;
+  if (w <= th[0]) return 0;
+  if (w <= th[1]) return 1;
+  if (w <= th[2]) return 2;
+  if (w <= th[3]) return 3;
+  return 4;
+}
+
+/* ===== 报告渲染（与线上 Followup-report 同构） ===== */
+function ul(items) {
+  return '<ul class="ul">' + items.map(function (it) {
+    return '<li>' + (Array.isArray(it) ? '<b>' + it[0] + '</b>：' + it[1] : it) + '</li>';
+  }).join('') + '</ul>';
+}
+function mod(no, t, body) {
+  return '<section class="mod card">' +
+    '<div class="mod__h"><span class="mod__no">' + ('0' + no) + '</span><span class="mod__t">' + t + '</span></div>' +
+    '<div class="mod__b"><div class="mod__b-in">' + body + '</div></div></section>';
+}
+function heroHtml(p) {
+  var u = p.user || {};
+  var avatar = u.sex === '男' ? '../../design-assets/report-profile-avatar.png' : '../../design-assets/questionnaire-profile-female.png';
+  return '<section class="hero view-in">' +
+    '<div class="hero__hd">' +
+    '<img class="hero__avatar" src="' + avatar + '" width="46" height="46" alt="" onerror="this.style.visibility=\'hidden\'">' +
+    '<div class="hero__identity">' +
+    '<span class="hero__name">' + esc(u.name || '') + '</span>' +
+    '<span class="hero__meta">' +
+    '<span class="hero__meta-field">' + esc(u.sex || '') + '</span>' +
+    '<span class="hero__meta-field">' + esc(u.age || '') + ' 岁</span>' +
+    '<span class="hero__meta-field">本次 ' + esc(p.w) + ' kg</span>' +
+    '<span class="hero__meta-field">第 ' + PREFILL.weeks + ' 周</span></span>' +
+    '</div></div>' +
+    '</section>';
+}
+function weeklySpeed(record, currentW) {
+  var baseline = record.week5StartW;
+  var elapsed = Number(record.weeks) - 4;
+  if (baseline == null || baseline === '' || !(Number(baseline) > 0) || !Number.isFinite(Number(baseline)) || !(elapsed > 0) || !Number.isFinite(elapsed) || !(Number(currentW) > 0)) return null;
+  return (Number(baseline) - Number(currentW)) / elapsed;
+}
+function speedLabel(record, currentW, weeks, sp) {
+  var weekly = weeklySpeed(record, currentW);
+  if (weekly == null) return '';
+  var limit = sp.fast_gt_kg_per_week == null ? 1.5 : sp.fast_gt_kg_per_week;
+  return weekly > limit ? '偏快' : '正常';
+}
+function speedHtml(p) {
+  var summary = aiState.overlay && aiState.overlay.copy && aiState.overlay.copy.speed && aiState.overlay.copy.speed.summary;
+  if (summary) return mod(1, '体重回顾', '<p>' + summary + '</p>');
+  var lost = PREFILL.startW - p.w;
+  var pct = lost / PREFILL.startW * 100;
+  var sp = T('rules.speed') || DEF.rules.speed;
+  var labels = sp.labels || DEF.rules.speed.labels;
+  var spdTx = speedLabel(PREFILL, p.w, PREFILL.weeks, sp);
+  var wk = PREFILL.weeks;
+  var feelTx = fill((T('copy.speed.feel') || {})[p.effect], { weeks: wk });
+  var weekly = weeklySpeed(PREFILL, p.w);
+  var weeklySummary = weekly == null
+    ? '第五周起始体重未记录或尚无有效观察时长，暂不能计算首月后的平均每周减重速度。'
+    : '从第五周起始的 ' + Number(PREFILL.week5StartW) + 'kg 至今，平均每周减重 ' + weekly.toFixed(2) + 'kg，速度' + spdTx + '。';
+  var line = fill(T('copy.speed.line'), {
+    startW: PREFILL.startW, w: esc(p.w), weeks: wk,
+    lost: lost.toFixed(1), pct: pct.toFixed(1), weeklySummary: weeklySummary, spd: spdTx
+  });
+  var items = [line, feelTx];
+  return mod(1, '体重回顾',
+    '<p>' + fill(T('copy.speed.lead'), { weeks: wk }) + '</p>' +
+    ul(items));
+}
+function adverseHtml(p) {
+  var dis = p.dis || [];
+  var AOV = aiState.overlay && aiState.overlay.copy && aiState.overlay.copy.adverse;
+  if (AOV && AOV.items) return mod(2, '用药体验', ul(AOV.items));
+  var none = dis.length === 0 || (dis.length === 1 && dis[0] === '没有不适');
+  if (none) {
+    var NN = T('copy.adverse.none') || DEF.copy.adverse.none;
+    return mod(2, '用药体验',
+      '<p>' + (NN.lead != null ? NN.lead : '') + '</p>' +
+      ul([NN.item != null ? NN.item : '']));
+  }
+  var items = [];
+  var lvMap = T('copy.adverse.level') || DEF.copy.adverse.level;
+  var lvKey = (T('rules.level_alias') || {})[p.disLevel] || p.disLevel;
+  var lvTx = lvMap[lvKey] || '';
+  if (lvTx) items.push(lvTx);
+  if (p.disDuration) items.push(fill(T('copy.adverse.duration_line'), { duration: esc(p.disDuration) }));
+  var SYM = T('copy.adverse.symptoms') || DEF.copy.adverse.symptoms;
+  var symSel = dis.filter(function (d) { return !!SYM[d]; });
+  if (symSel.length === 1) {
+    var o = SYM[symSel[0]];
+    items.push(fill(T('copy.adverse.single'), { s: o.short, ad: o.advice }));
+  } else if (symSel.length > 1) {
+    var names = symSel.map(function (d) { return SYM[d].short; });
+    var M = T('copy.adverse.multi') || DEF.copy.adverse.multi;
+    var nj = M.names_join || DEF.copy.adverse.multi.names_join;
+    var nameTx = names.length === 2
+      ? fill(nj.two, { a: names[0], b: names[1] })
+      : names.slice(0, -1).join(nj.many_sep) + nj.many_last_join + names[names.length - 1];
+    var flow = fill(M.open, { names: nameTx });
+    symSel.forEach(function (d, i) {
+      var f = SYM[d];
+      if (i === 0) flow += fill(M.first, { s: f.short, ad: f.advice });
+      else if (i < symSel.length - 1) flow += fill(M.mid, { s: f.short, ad: f.advice });
+      else flow += fill(M.last, { s: f.short, ad: f.advice });
+    });
+    flow += M.close != null ? M.close : '';
+    items.push(flow);
+  }
+  if (dis.indexOf('其他') > -1) {
+    items.push(p.ex && p.ex.disOther
+      ? fill(T('copy.adverse.other.with_text'), { other: esc(p.ex.disOther) })
+      : T('copy.adverse.other.plain'));
+  }
+  return mod(2, '用药体验', ul(items));
+}
+/* 弃针提醒（临时卡）：非「满意」效果触发。调优台不做「仅显示一次」持久化——
+   点 × 当场移除，重渲染后恢复，方便反复查看；线上 Followup-report 页才记录已读 */
+function quitHtml(persona) {
+  var p = persona.quiz;
+  if ((p.effect || '') === '满意') return '';
+  var Q = T('copy.quit') || DEF.copy.quit;
+  return '<section class="quit view-in">' +
+    '<span class="quit__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 2.6v5.2c0 4.6-3 8-7 9.2-4-1.2-7-4.6-7-9.2V5.6L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1.2" fill="currentColor"/></svg></span>' +
+    '<div class="quit__bd"><b>' + (Q.title != null ? Q.title : '') + '</b>' +
+    '<p class="quit__tx">' + (Q.body != null ? Q.body : '') + '</p></div>' +
+    '<button class="quit__x" type="button" data-quit-close aria-label="关闭此卡片"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>' +
+    '</section>';
+}
+
+function dietHtml() {
+  var si = stageIdx();
+  var D = T('copy.diet') || DEF.copy.diet;
+  var lead = Array.isArray(D.lead)
+    ? ((D.lead || [])[si] != null ? D.lead[si] : '')
+    : (D.lead != null ? D.lead : '');
+  var items = (D.items || []).map(function (it) {
+    var body = it.body;
+    if (it.body_from_stage != null && si >= it.body_from_stage && it.body_alt != null) body = it.body_alt;
+    return [it.title, body];
+  });
+  return mod(3, '生活方式', '<p>' + lead + '</p>' + ul(items) + '<img class="diet-img" src="../../design-assets/diet-healthy-eating.png" alt="健康饮食示意" />');
+}
+
+function noticeHtml() {
+  var N = T('copy.sync_notice') || DEF.copy.sync_notice;
+  if (!N || !N.p1) return '';
+  var ps = [N.p1, N.p2].filter(function (t) { return t != null && t !== ''; });
+  return '<section class="notice view-in">' +
+    '<span class="notice__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+    '<div class="notice__bd"><p>' + ps.join('</p><p>') + '</p></div>' +
+    '</section>';
+}
+
+function render() {
+  var persona = PERSONAS[state.cur];
+  PREFILL = persona.first;
+  var p = persona.quiz;
+  if (!p.user) p.user = { name: persona.name, sex: persona.gender, age: persona.age };   /* 结论头姓名/性别/年龄 */
+  var ck = cacheKeyOf(persona);
+  if (aiState.key !== ck) {
+    var cached = cacheGet(ck);
+    if (cached) { aiState.key = ck; aiState.overlay = cached; }
+  }
+  var html = heroHtml(p) +
+    (state.mode === 'renewal' ? noticeHtml() : '') +
+    speedHtml(p) +
+    adverseHtml(p) +
+    quitHtml(persona) +
+    dietHtml() +
+    '<div class="disc">' + (T('copy.disclaimer') != null ? T('copy.disclaimer') : DEF.copy.disclaimer) + '</div>';
+  var view = document.getElementById('view');
+  view.innerHTML = html;
+  stageSel = Math.min(stageSel, (T('copy.stage.stages') || DEF.copy.stage.stages).length - 1);
+  /* 弃针临时卡关闭：当场移除（调优台不持久化，重渲染后恢复） */
+  view.querySelectorAll('[data-quit-close]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var sec = b.closest('.quit');
+      if (sec) sec.remove();
+      toast('已关闭该卡片（重新渲染后恢复）');
+    });
+  });
+
+  var pv = document.getElementById('pv');
+  if (pv) pv.textContent = '提示词 v' + currentPromptVersion() + ' · ' + ((T('api') || {}).model || '');
+  scheduleAI();
+}
+
+/* ===== AI 生成引擎（同线上页：DeepSeek flash，模板兜底） ===== */
+function deepEscClone(o) {
+  if (typeof o === 'string') return esc(o);
+  if (Array.isArray(o)) return o.map(deepEscClone);
+  if (o && typeof o === 'object') {
+    var r = {};
+    for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) r[k] = deepEscClone(o[k]);
+    return r;
+  }
+  return o;
+}
+function overlayFrom(a, p) {
+  if (!a || typeof a !== 'object') throw new Error('AI 返回不是 JSON');
+  var c = {};
+  if (a.speed && typeof a.speed.summary === 'string' && a.speed.summary.trim()) {
+    c.speed = { summary: a.speed.summary.trim().replace(/\s*\n+\s*/g, '') };
+  }
+  if (a.adverse && a.adverse.items) c.adverse = { items: a.adverse.items };
+  /* 弃针卡为固定文案（PRD 原文），不参与 AI 生成 */
+  if (a.diet) c.diet = { lead: a.diet.lead, items: a.diet.items };
+  if (a.stage) c.stage = {
+    line: a.stage.line,
+    stages: Array.isArray(a.stage.stages) && a.stage.stages.length ? a.stage.stages : undefined
+  };
+  if (a.disclaimer) c.disclaimer = a.disclaimer;
+  if (!Object.keys(c).length) throw new Error('AI 返回缺少可用字段');
+  return { copy: deepEscClone(c) };
+}
+function apiKeyOf(api) {
+  if (api.key) return api.key;
+  var e = api.key_enc;
+  try { return e ? atob(String(e)).split('').reverse().join('') : ''; }   /* 先解码再反转 */
+  catch (err) { console.error('[AI] key 还原失败:', err); return ''; }
+}
+function requestReport(p, pf) {
+  var api = T('api') || DEF.api;
+  var sp = T('rules.speed') || DEF.rules.speed;
+  var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, api.timeout_ms || 120000);
+  var lost = pf.startW - p.w;
+  var pct = lost / pf.startW * 100;
+  var labels = sp.labels || DEF.rules.speed.labels;
+  var spd = speedLabel(pf, p.w, pf.weeks, sp);
+  PREFILL = pf;
+  var sys = fill(T('system_prompt'), {
+    startW: pf.startW, weeks: pf.weeks, drug: pf.drug, dose: pf.dose,
+    fast_after_weeks: sp.fast_after_weeks == null ? 4 : sp.fast_after_weeks, fast_gt_kg_per_week: sp.fast_gt_kg_per_week == null ? 1.5 : sp.fast_gt_kg_per_week, w: esc(p.w)
+  }) + '\n\n' + (T('module_prompts.speed') || '') + '\n\n' + (T('module_prompts.diet') || '') + '\n\n【输出要求】严格只输出一个 JSON 对象，结构与下面的示例一致，不要 markdown 代码块、不要任何解释：\n' +
+    JSON.stringify((T('output_format') || {}).example || {});
+  var u = p.user || {};
+  var userContent = '问卷与档案数据如下（数值已按口径算好，直接引用，不要自行重算）：\n' + JSON.stringify({
+    report_mode: state.mode,
+    profile: { name: u.name || '', sex: u.sex || '', age: u.age || '' },
+    record: { simulated: true, weightHistory: pf.weightHistory, week5StartW: pf.week5StartW == null ? null : pf.week5StartW, startW: pf.startW, weeks: pf.weeks, drug: pf.drug, dose: pf.dose },
+    computed: {
+      lost_kg: lost.toFixed(1), lost_pct: pct.toFixed(1), weeklyAvg_kg: weeklySpeed(pf, p.w), post_first_month_weeks: Math.max(0, Number(pf.weeks) - 4), weeks_since_last_report: pf.lastReportWeeks == null ? pf.weeks : pf.lastReportWeeks, spd: spd,
+      stage: (T('rules.stages') || DEF.rules.stages)[stageIdx()]
+    },
+    quiz: p
+  }, null, 2);
+  var isAnt = api.style === 'anthropic';
+  var payload = isAnt
+    ? { model: api.model, max_tokens: api.max_tokens || 8000, system: sys, messages: [{ role: 'user', content: userContent }] }
+    : { model: api.model, stream: false, max_tokens: api.max_tokens || 2000, messages: [{ role: 'system', content: sys }, { role: 'user', content: userContent }] };
+  if (!isAnt && api.thinking === 'disabled') payload.thinking = { type: 'disabled' };
+  else if (!isAnt && api.thinking === 'enabled') payload.thinking = { type: 'enabled' };
+  var headers = { 'Content-Type': 'application/json' };
+  if (api.url.charAt(0) !== '/') {   /* 直连外部接口才带 key；同代理路径由服务端注入 */
+    var k = apiKeyOf(api);
+    if (k) headers['Authorization'] = 'Bearer ' + k;
+  }
+  try { var shareCode = localStorage.getItem('zzShareCode'); if (shareCode) headers['x-access-code'] = shareCode; } catch (eH) {}
+  return fetch(api.url, { method: 'POST', headers: headers, signal: ctrl && ctrl.signal, body: JSON.stringify(payload) })
+    .then(function (r) {
+      clearTimeout(timer);
+      if (!r.ok) { var err401 = new Error('HTTP ' + r.status); if (r.status === 401) err401.needCode = true; throw err401; }
+      return r.json();
+    }).then(function (d) {
+      var content = isAnt
+        ? (d && d.content || []).filter(function (b) { return b && b.type === 'text'; }).map(function (b) { return b.text; }).join('')
+        : (d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content || '');
+      var m = content.match(/\{[\s\S]*\}/);
+      return overlayFrom(JSON.parse(m ? m[0] : content), p);
+    });
+}
+function shortErr(e) {
+  var m = e && e.message ? String(e.message) : '';
+  if (/Failed to fetch|NetworkError|load failed|fetch failed/i.test(m)) return '网络不通';
+  if (/abort/i.test(m)) return '超时';
+  if (e && e.message === 'AI 返回不是 JSON') return '返回格式';
+  return m ? m.slice(0, 24) : '未知错误';
+}
+function maybeAI(persona) {
+  var api = T('api') || DEF.api;
+  if (!api.enabled) return;
+  if (!seedCache.loaded) return;   /* 等预生成种子加载完成，避免启动期重复调用 */
+  if (regenBusy) return;           /* 手动重新生成进行中，不再叠加自动生成 */
+  var p = persona.quiz;
+  var k = cacheKeyOf(persona);
+  if (aiState.key === k) return;
+  var cached = cacheGet(k);
+  if (cached) { aiState.key = k; aiState.overlay = cached; return; }
+  aiState.key = k; aiState.overlay = null;
+  var seq = ++aiState.seq;
+  toast('AI 正在生成「' + persona.name + '」的报告…');
+  requestReport(p, persona.first).then(function (ovr) {
+    if (seq !== aiState.seq) return;
+    aiState.overlay = ovr;
+    cacheSet(k, ovr);
+    toast('「' + persona.name + '」专属报告已生成');
+    var view = document.getElementById('view');
+    var st = view.scrollTop;
+    render();
+    view.scrollTop = st;
+  }).catch(function (e) {
+    if (seq !== aiState.seq) return;
+    if (e && e.needCode) { showCodeGate(function () { maybeAI(persona); }); return; }
+    console.error('[AI] 生成失败:', e);
+    toast('AI 生成失败(' + shortErr(e) + ')，已显示模版版');
+  });
+}
+var aiDebounce;
+function scheduleAI() {
+  if (!seedCache.loaded) return;   /* 种子未加载完不触发生成，防止启动期抖动 */
+  clearTimeout(aiDebounce);
+  aiDebounce = setTimeout(function () {
+    var persona = PERSONAS[state.cur];
+    maybeAI(persona);
+  }, 1200);
+}
+
+/* ===== 左侧：画像列表 + 详情 ===== */
+function buildList() {
+  var box = document.getElementById('pList');
+  box.innerHTML = '<div class="list__cap">画像用户（点击切换）</div>';   /* 先清空，避免切换时重复追加 */
+  PERSONAS.forEach(function (persona, i) {
+    var item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'p-item' + (i === state.cur ? ' is-on' : '');
+    item.innerHTML =
+      '<span class="p-item__bd"><span class="p-item__n">' + persona.id + ' ' + esc(persona.name) + '</span>' +
+      '<span class="p-item__t">' + esc(persona.tag) + '</span></span>';
+    item.addEventListener('click', function () {
+      state.cur = i; stageSel = 0;
+      buildList(); renderDetail(); render();
+    });
+    box.appendChild(item);
+  });
+}
+function kvRow(k, v) {
+  return '<div class="kv__r"><span class="kv__k">' + k + '</span><span class="kv__v">' + (v == null || v === '' ? '<em style="color:#bbb">—</em>' : v) + '</span></div>';
+}
+function renderDetail() {
+  var persona = PERSONAS[state.cur];
+  var f = persona.first, q = persona.quiz, ex = q.ex || {};
+  var sp = T('rules.speed') || DEF.rules.speed;
+  var labels = sp.labels || DEF.rules.speed.labels;
+  var spd = speedLabel(f, q.w, f.weeks, sp);
+  var keyLis = (persona.key || []).map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('');
+  document.getElementById('pDetail').innerHTML =
+    '<div class="detail__cap">首诊档案（系统预填）</div>' +
+    '<div class="kv">' +
+    kvRow('姓名 / 性别', esc(persona.name) + ' · ' + esc(persona.gender) + ' · ' + persona.age + ' 岁') +
+    kvRow('起始体重', f.startW + ' kg') +
+    kvRow('第五周起始体重', '<input id="week5Weight" type="number" min="1" step="0.1" aria-label="第五周起始体重" placeholder="填写真实或测试体重" value="' + (f.week5StartW == null ? '' : esc(f.week5StartW)) + '" style="width:160px;padding:5px;border:1px solid #ddd;border-radius:4px"> kg') +
+    kvRow('模拟体重轨迹', esc((f.weightHistory || []).map(function(x){ return x.label + ' ' + x.weight + 'kg'; }).join(' → ') || '—')) +
+    kvRow('当前药物', f.drug + ' ' + f.dose) +
+    kvRow('治疗周数', '第 ' + f.weeks + ' 周') +
+    kvRow('本次体重', q.w + ' kg' + (q.c ? ' · 腰围 ' + q.c + 'cm' : '')) +
+    kvRow('系统计算', '累计 ' + (f.startW - q.w).toFixed(1) + 'kg · ' + (weeklySpeed(f, q.w) == null ? '首月后周均速度待补充数据' : '首月后周均 ' + weeklySpeed(f, q.w).toFixed(2) + 'kg · 速度' + spd)) +
+    '</div>' +
+    '<div class="detail__cap">画像要点</div>' +
+    '<div class="kv"><ul>' + keyLis + '</ul></div>' +
+    '<div class="detail__cap">随访问卷答案</div>' +
+    '<div class="kv">' +
+    kvRow('食欲下降', esc(q.appetite || '—')) +
+    kvRow('身体不适', esc((q.dis || []).join('、') || '—')) +
+    kvRow('不适程度', esc(q.disLevel || '—')) +
+    kvRow('持续情况', esc(q.disDuration || '—')) +
+    kvRow('近期健康', esc((q.health || []).join('、') || '—')) +
+    kvRow('新药补充', esc(ex.medOther || '—')) +
+    kvRow('就医补充', esc(ex.dxOther || '—')) +
+    kvRow('其他症状', esc(ex.disOther || '—')) +
+    kvRow('饮食习惯', esc((q.dietHabits || []).join('、') || '—')) +
+    kvRow('生活习惯', esc((q.lifeHabits || []).join('、') || '—')) +
+    kvRow('主观感受', esc(q.effect || '—')) +
+    kvRow('开放补充', esc(q.open || '—')) +
+    '</div>';
+}
+
+document.getElementById('pDetail').addEventListener('change', function(e) {
+  if (e.target.id !== 'week5Weight') return;
+  var v = e.target.value === '' ? null : Number(e.target.value);
+  PERSONAS[state.cur].first.week5StartW = v != null && Number.isFinite(v) && v > 0 ? v : null;
+  cacheClear(cacheKeyOf(PERSONAS[state.cur]));   /* 数据变了，对应缓存作废 */
+  aiState.key = null; aiState.overlay = null;
+  renderDetail(); render();
+});
+/* ===== 控制条 ===== */
+document.getElementById('modeSeg').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  state.mode = b.dataset.m;
+  this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+  aiState.key = null; aiState.overlay = null;
+  render();
+});
+/* ===== 手动重新生成：点击后报告区清空为「生成中」，完成后直接填入新报告 ===== */
+var regenBusy = false;
+function regenCurrent() {
+  if (regenBusy) return;
+  var persona = PERSONAS[state.cur];
+  var k = cacheKeyOf(persona);
+  regenBusy = true;
+  cacheClear(k);
+  delete seedCache.overlays[k];   /* 预生成种子里的旧结果一并移除，确保真正重新调用 */
+  aiState.key = null; aiState.overlay = null;
+  var view = document.getElementById('view');
+  view.innerHTML = '<div class="regen-loading"><div class="regen-spin"></div><p>正在重新生成「' + esc(persona.name) + '」的报告…</p></div>';
+  toast('正在重新生成「' + persona.name + '」的报告…');
+  requestReport(persona.quiz, persona.first).then(function (ovr) {
+    aiState.overlay = ovr;
+    cacheSet(k, ovr);
+    toast('「' + persona.name + '」的新报告已生成');
+    render();
+  }).catch(function (e) {
+    if (e && e.needCode) { showCodeGate(function () { regenCurrent(); }); return; }
+    toast('AI 生成失败(' + shortErr(e) + ')，暂显示兜底模板');
+    render();
+  }).then(function () { regenBusy = false; });
+}
+document.getElementById('rerunBtn').addEventListener('click', regenCurrent);
+
+/* ===== 启动：模板秒出 → 加载提示词与预生成缓存 → 轮询热更新 =====
+   稳定性约定：提示词版本号未变时，仅更新配置与版本标签、不重渲染（浏览不跳页）；
+   版本号变化或无缓存时才清空重渲染并按新规则生成。 */
+var lastSeenPromptVersion = null;
+function onPromptApplied() {
+  var v = currentPromptVersion();
+  if (lastSeenPromptVersion != null && v === lastSeenPromptVersion && aiState.overlay) {
+    updatePvLabel();   /* 仅文案微调且已有 AI 结果：不动视图 */
+    return;
+  }
+  lastSeenPromptVersion = v;
+  aiState.key = null; aiState.overlay = null; render();
+}
+buildList();
+renderDetail();
+render();
+loadPrompt(function () { onPromptApplied(); });
+fetchSeed();
+setInterval(function () {
+  loadPrompt(function () { onPromptApplied(); toast('提示词已更新'); });
+}, 1500);
+</script>
+</body>
+</html>

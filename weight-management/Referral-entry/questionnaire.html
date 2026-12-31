@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>体重管理状况评估 · 体重管理</title>
+  <meta name="description" content="体重管理状况评估：老带新专用健康问卷，初步判断你是否适合进入体重管理用药方案。" />
+  <link rel="icon" href="../../branding-pic/icon.png" />
+  <link rel="stylesheet" href="../Medication-eligibility-assessment/assessment.css" />
+  <link rel="stylesheet" href="../../subpage-spacing.css" />
+<style>.topbar__login{flex:none;border:1px solid #D5E2E6;background:#fff;border-radius:999px;padding:4px 10px;font-size:11px;line-height:14px;color:#587191;cursor:pointer;white-space:nowrap;font-family:inherit}
+.topbar__login.is-on{background:#E6F7F5;border-color:#8ED2C8;color:#0B7A72;font-weight:600}
+.topbar__login:focus-visible{outline:2px solid #009BBF;outline-offset:2px}
+.question-multi{display:block;margin-top:5px;font-size:12px;line-height:17px;font-weight:400;color:#999;white-space:nowrap}</style>
+</head>
+<body data-subpage="Medication-eligibility-assessment">
+  <div class="shell">
+    <div class="phone" id="phone">
+      <header class="topbar" id="topbar">
+        <button class="topbar__back" id="backBtn" aria-label="返回">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="topbar__title" id="topTitle">体重管理状况评估</div>
+        <button class="topbar__login" id="loginToggle" type="button" title="切换登录状态（演示）">未登录</button>
+        <button class="topbar__more" id="moreBtn" aria-label="更多"><span></span><span></span><span></span></button>
+      </header>
+
+      <!-- 答题进度区（答题时常驻，结果页隐藏） -->
+      <div class="proghd" id="prog"></div>
+
+      <main class="page" id="view"></main>
+
+      <footer class="paybar" id="paybar"></footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="../../shared.js"></script>
+<script src="../../quiz.js"></script>
+<script src="referral-assessment.js?v=20261222-login-toggle"></script>
+</body>
+</html>

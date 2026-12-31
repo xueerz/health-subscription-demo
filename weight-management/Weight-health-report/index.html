@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>体重健康评估报告</title>
+<style>
+/* 体重健康评估报告 · 五模块版式（DistinctUI 3.0 / 375px 壳） */
+:root {
+  --bg-page:#F2F5F6; --stroke:#E1E1E1; --divider:#E8E8E8;
+  --t-title:#1A1A1A; --t-primary:#333333; --t-secondary:#666666; --t-placeholder:#999999;
+  --brand:#009BBF; --brand-focus:#CAECF3; --brand-light:#EDFAFC; --brand-light-active:#DEF3F7; --brand-active:#007C99;
+  --warn:#FF831B; --warn-bg:#FFF6ED;
+  --radius-small:2px; --radius-default:4px; --radius-large:6px; --radius-card:8px; --radius-panel:12px;
+  --space-card-gap:10px; --space-module-gap:15px;
+  --fs-1:11px; --fs-2:12px; --fs-3:14px; --fs-4:16px; --fs-5:17px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --font:"PingFang SC","HarmonyOS Sans SC","MiSans",-apple-system,"Microsoft YaHei",sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+[hidden] { display:none !important; }
+html, body { font-family:var(--font); color:var(--t-primary); background:var(--bg-page); -webkit-font-smoothing:antialiased; line-height:1.7; scrollbar-width:none; -ms-overflow-style:none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { width:0; height:0; display:none; }
+body { display:flex; justify-content:center; min-height:100vh; }
+.shell { display:flex; justify-content:center; width:100%; }
+.phone { width:100%; max-width:375px; height:100vh; height:100dvh; position:relative; display:flex; flex-direction:column; overflow:hidden; background:var(--bg-page); }
+@media (min-width:480px) { .phone { margin:24px 0; height:calc(100vh - 48px); height:calc(100dvh - 48px); border-radius:var(--radius-panel); box-shadow:0 0 40px rgba(0,0,0,.08); } }
+
+.topbar { height:44px; display:flex; align-items:center; background:#FFF; padding:0 6px; flex-shrink:0; position:relative; z-index:5; }
+.topbar__back, .topbar__more { width:32px; height:32px; display:flex; align-items:center; justify-content:center; border:none; background:none; cursor:pointer; color:var(--t-primary); border-radius:50%; flex-shrink:0; }
+.topbar__back svg { width:24px; height:24px; }
+.topbar__more span { width:3.5px; height:3.5px; border-radius:50%; background:currentColor; display:block; }
+.topbar__more { flex-direction:column; gap:3px; }
+.topbar__back:active, .topbar__more:active { background:var(--brand-light-active); }
+.topbar__title { flex:1; text-align:center; font-size:var(--fs-5); font-weight:600; color:var(--t-title); }
+.topbar__spacer { width:32px; flex-shrink:0; }
+
+.page { flex:1; min-height:0; overflow-y:auto; padding:0 15px var(--space-module-gap); -webkit-overflow-scrolling:touch; scrollbar-width:none; -ms-overflow-style:none; }
+.page::-webkit-scrollbar { width:0; height:0; display:none; }
+.card { background:#FFF; border-radius:var(--radius-card); }
+
+.hero { margin-top:10px; padding:15px; }
+.hero__name { font-size:16px; font-weight:600; color:var(--t-title); line-height:24px; }
+.hero__meta { display:flex; flex-wrap:wrap; align-items:center; margin-top:4px; font-size:12px; color:var(--t-placeholder); }
+.hero__meta-field { display:inline-flex; align-items:center; white-space:nowrap; }
+.hero__meta-field + .hero__meta-field::before { content:""; flex:0 0 1px; width:1px; height:10px; margin:0 5px; background:#DCDCDC; }
+.hero__row { display:flex; align-items:flex-end; gap:10px; margin-top:12px; padding-top:12px; border-top:1px solid var(--divider); }
+.hero__bmi { font-size:30px; font-weight:600; line-height:1; color:var(--brand); font-variant-numeric:tabular-nums; }
+.hero__chip { margin-left:auto; font-size:12px; font-weight:600; color:var(--brand); background:var(--brand-light); border-radius:var(--radius-default); padding:3px 8px; }
+.hero__chip--warn { color:var(--warn); background:var(--warn-bg); }
+
+.mod { margin-top:var(--space-module-gap); }
+.mod__hd { display:flex; align-items:center; gap:8px; padding:0 2px 8px; }
+.mod__logo { width:18px; height:18px; display:block; flex:none; }
+.mod__t { font-size:16px; font-weight:600; color:var(--t-title); }
+.mod__body { padding:15px; }
+
+.hero__eval { margin-top:14px; padding-top:14px; border-top:1px solid var(--divider); font-size:14px; line-height:23px; color:var(--t-primary); }
+.m1__summary { margin-top:14px; font-size:14px; line-height:23px; color:var(--t-primary); }
+
+.focus + .focus { margin-top:12px; padding-top:12px; border-top:1px solid var(--divider); }
+.focus__t { display:flex; align-items:center; gap:7px; font-size:15px; font-weight:600; color:var(--brand); }
+.focus__no { flex:0 0 18px; width:18px; height:18px; border-radius:50%; background:var(--brand-light); color:var(--brand); font-size:11px; font-weight:600; display:flex; align-items:center; justify-content:center; }
+.focus__p { margin-top:8px; font-size:14px; line-height:23px; color:var(--t-primary); }
+
+.life + .life { margin-top:12px; padding-top:12px; border-top:1px solid var(--divider); }
+.life__t { font-size:14px; font-weight:600; color:var(--brand); }
+.life__r { margin-top:7px; font-size:14px; line-height:23px; color:var(--t-primary); }
+
+.next { font-size:14px; line-height:23px; color:var(--t-primary); }
+.next + .next { margin-top:10px; }
+
+/* 让健康管理更进一步：固定影响链（生活方式 → 体重增加 → 指标异常 → 慢性疾病） */
+.chain { display:flex; align-items:flex-start; margin-top:14px; }
+.chain__col { flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; }
+.chain__ico { width:100%; max-width:46px; aspect-ratio:350/394; }
+.chain__ico img { width:100%; height:100%; object-fit:contain; display:block; }
+.chain__t { margin-top:5px; font-size:12px; font-weight:400; color:var(--brand); line-height:17px; white-space:nowrap; }
+.chain__lk { flex:0 0 32px; display:flex; flex-direction:column; align-items:center; gap:3px; margin:0 2px; padding-top:10px; color:var(--t-placeholder); font-size:12px; line-height:17px; white-space:nowrap; }
+.chain__arrow { display:block; width:100%; height:12px; overflow:visible; }
+.chain + .next { margin-top:12px; }
+
+/* 套餐服务介绍（沿用 Treatment-package 首卡：引言 + 四宫格卖点） */
+.pkgwrap { margin-top:15px; }
+.pkgwrap__tail { margin:0 0 2px; font-size:14px; line-height:23px; color:var(--t-primary); }
+.pkgwrap__more { color:var(--brand); text-decoration:none; white-space:nowrap; }
+.pkgwrap__more:active { color:var(--brand-active); }
+.svc-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:12px 0 2px; }
+.svc { min-width:0; border-radius:12px; padding:10px 0 4px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+.svc img { display:block; width:92%; max-width:100%; height:auto; aspect-ratio:1; object-fit:contain; }
+.svc b { margin-top:8px; font-size:14px; font-weight:400; color:var(--t-secondary); line-height:22px; }
+
+.discl { margin-top:15px; padding:0 2px; font-size:11px; line-height:18px; color:var(--t-placeholder); }
+.paybar { flex-shrink:0; padding:8px 15px 10px; background:#FFF; box-shadow:0 -1px 0 rgba(0,0,0,.05); }
+.paybar__row { display:flex; gap:10px; }
+.btn { display:flex; align-items:center; justify-content:center; gap:6px; flex:1 1 0; min-width:0; height:40px; cursor:pointer; font-family:var(--font); background:var(--brand); color:#FFF; border:1px solid transparent; border-radius:var(--radius-large); font-size:var(--fs-4); font-weight:600; transition:background .15s var(--ease); }
+.btn:active { background:var(--brand-active); }
+.btn--ghost { background:#FFF; color:var(--brand); border-color:var(--brand); }
+.btn--ghost:active { background:var(--brand-light-active); }
+
+.sheet { position:fixed; inset:0; z-index:30; display:flex; flex-direction:column; justify-content:flex-end; background:rgba(0,0,0,.32); }
+.sheet__box { max-height:72vh; background:#FFF; border-radius:14px 14px 0 0; display:flex; flex-direction:column; }
+.sheet__hd { display:flex; align-items:center; justify-content:space-between; padding:14px 15px 8px; }
+.sheet__t { font-size:15px; font-weight:600; color:var(--t-title); }
+.sheet__sub { font-size:11px; color:var(--t-placeholder); }
+.sheet__list { overflow-y:auto; padding:0 15px 15px; }
+.sheet__i { display:flex; align-items:center; gap:10px; width:100%; border:none; background:none; font-family:var(--font); text-align:left; padding:11px 0; border-top:1px solid var(--divider); cursor:pointer; }
+.sheet__i:first-child { border-top:none; }
+.sheet__i.is-on .sheet__code { color:var(--brand); }
+.sheet__code { flex:0 0 auto; font-size:13px; font-weight:600; color:var(--t-title); font-variant-numeric:tabular-nums; }
+.sheet__meta { flex:1; min-width:0; font-size:12px; color:var(--t-placeholder); }
+.sheet__tag { flex:0 0 auto; font-size:11px; color:var(--t-secondary); }
+
+.toast { position:absolute; left:50%; bottom:78px; transform:translateX(-50%); z-index:40; max-width:80%; padding:8px 14px; border-radius:var(--radius-large); background:rgba(26,26,26,.86); color:#FFF; font-size:12px; line-height:18px; }
+@media (min-width:480px) { .sheet { align-items:center; justify-content:center; } .sheet__box { width:375px; border-radius:var(--radius-panel); } }
+
+
+.hero__heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero__questionnaire{flex:none;font-size:12px;font-weight:400;line-height:20px;color:var(--brand);text-decoration:none}
+.hero__questionnaire:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+
+.topbar__close{width:28px;height:32px;border:0;background:none;color:var(--t-primary);font-size:24px;cursor:pointer;flex:none}
+.login-reminder{width:300px;max-width:calc(100vw - 48px);padding:0;border:0;border-radius:12px;margin:auto;color:#333;font-family:var(--font);background:#FFF}
+.login-reminder::backdrop{background:rgba(0,0,0,.6)}
+.login-reminder__body{padding:20px}
+.login-reminder h2{font-size:16px;font-weight:500;line-height:23px;text-align:center;margin:0 0 10px}
+.login-reminder p{font-size:14px;line-height:21px;margin:0}
+.login-reminder__actions{display:flex;border-top:1px solid #F1F1F1}
+.login-reminder__actions button{flex:1;padding:14px 8px;border:0;background:#FFF;font:400 13px/20px var(--font);color:#666;cursor:pointer}
+.login-reminder__actions button+button{border-left:1px solid #F1F1F1;color:var(--brand);font-weight:500;font-size:16px}
+.login-reminder button:focus-visible,.topbar__close:focus-visible{outline:2px solid var(--brand);outline-offset:-3px}
+
+.nurse-code{width:100%;max-width:375px;height:100dvh;max-height:100dvh;padding:0;border:0;background:#F5F7F7;color:#233545;font-family:var(--font)}
+.nurse-code::backdrop{background:#FFF}
+.nurse-code__scroll{position:relative;height:100%;overflow:auto;padding:46px 24px 30px;background:linear-gradient(180deg,#FFFDF6,#F5F7F7 45%)}
+.nurse-code__close{position:absolute;right:14px;top:10px;width:34px;height:34px;border:0;border-radius:50%;background:#FFF;color:#333;font-size:26px;line-height:28px;cursor:pointer}
+.nurse-code h2{font-size:25px;line-height:35px;margin:0 0 12px;font-weight:600;color:#233545}
+.nurse-code__lead{font-size:14px;line-height:22px;color:#777;margin:0 0 15px}
+.code-card{padding:16px;border-radius:18px;background:#F8FBFC;border:1px solid #E8EFF0;box-shadow:0 5px 14px #5D8B9D12;text-align:center}
+.code-card__hd{display:flex;align-items:center;justify-content:space-between;font-size:17px;color:#233545}.code-card__hd span{padding:4px 12px;border-radius:18px;background:#E4F1EA;color:#4F9875;font-size:12px}
+.code-card>strong{display:block;margin:18px 0 14px;font-size:35px;line-height:42px;letter-spacing:2px;color:#548F9A}
+.code-card button{width:100%;height:44px;border:0;border-radius:24px;background:#548F9A;color:#FFF;font:500 16px/22px var(--font);cursor:pointer}.code-card p{margin:14px 0 0;color:#777;font-size:13px;line-height:20px}
+.nurse-code h3{margin:20px 0 12px;font-size:21px;line-height:29px}.nurse-steps{list-style:none;padding:0;margin:0}.nurse-steps li{padding:9px 0 9px 52px;position:relative}.nurse-steps li::before{content:"";position:absolute;left:0;top:10px;width:38px;height:38px;border-radius:50%;background:#EDF2F4}.nurse-steps b{display:block;font-size:18px;line-height:26px}.nurse-steps span{display:block;color:#777;font-size:13px;line-height:20px}
+.why-card{margin-top:12px;padding:15px 16px;border-radius:14px;background:linear-gradient(135deg,#F4F7E8,#EEF5F7)}.why-card b{font-size:18px;line-height:26px}.why-card p{margin:6px 0 0;color:#777;font-size:13px;line-height:20px}.nurse-qr{display:block;width:120px;height:120px;margin:20px auto 6px;background:#FFF}.nurse-qr__caption{text-align:center;color:#777;font-size:13px;margin:0 0 20px}
+.nurse-code button:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.nurse-copy-bottom{width:100%;height:42px;border:0;border-radius:24px;background:#548F9A;color:#FFF;font:500 15px var(--font);margin-top:18px;cursor:pointer}.nurse-demo-note{text-align:center;color:#999;font-size:11px;line-height:18px;margin:0}
+
+/* 评估码改为居中弹窗，保留置灰的报告背景。 */
+.nurse-code{width:calc(100vw - 56px);max-width:319px;height:auto;max-height:82dvh;margin:auto;border-radius:16px;box-shadow:0 14px 44px rgba(0,0,0,.2);animation:none}
+.nurse-code::backdrop{background:rgba(0,0,0,.6)}
+.nurse-code__scroll{height:auto;max-height:82dvh;padding:40px 18px 22px;border-radius:16px;overflow-y:auto}
+.nurse-code h2{font-size:20px;line-height:28px;margin-bottom:10px}
+.nurse-code__lead{font-size:12px;line-height:19px;margin-bottom:12px}
+.code-card{padding:12px;border-radius:12px}.code-card__hd{font-size:15px}.code-card__hd span{font-size:11px;padding:3px 9px}
+.code-card>strong{font-size:29px;line-height:36px;margin:12px 0}.code-card button{height:38px;font-size:14px}.code-card p{font-size:11px;line-height:18px;margin-top:10px}
+.nurse-code h3{font-size:17px;line-height:24px;margin:16px 0 8px}.nurse-steps li{padding-left:42px}.nurse-steps li::before{width:30px;height:30px}.nurse-steps b{font-size:15px;line-height:22px}.nurse-steps span{font-size:11px;line-height:18px}
+.why-card{padding:12px}.why-card b{font-size:15px;line-height:22px}.why-card p{font-size:11px;line-height:18px}
+.nurse-copy-bottom{font-size:13px;height:38px}.nurse-qr{width:96px;height:96px;margin-top:16px}.nurse-qr__caption{font-size:11px;margin-bottom:12px}
+
+/* 评估码弹窗精简内容，复制图标和按钮蓝色与封面一致。 */
+.code-card button,.nurse-copy-bottom{display:flex;align-items:center;justify-content:center;gap:7px;background:#009BBF}
+.code-card button:hover,.nurse-copy-bottom:hover{filter:brightness(1.16)}
+.code-card button:active,.nurse-copy-bottom:active{background:#007C99}
+.copy-icon{width:19px;height:19px;flex:none}
+.why-card__title{display:flex;align-items:center;gap:7px}
+.why-card__title img{height:28px;width:auto;object-fit:contain;flex:none}
+.nurse-qr-wrap{margin:12px 0 2px}.nurse-qr-wrap .nurse-qr{margin:0 auto 5px}.nurse-qr-wrap .nurse-qr__caption{margin:0;text-align:center}
+
+/* 步骤图标叠放在左侧圆形底上。 */
+.nurse-step-icon{position:absolute;left:6px;top:16px;width:18px;height:18px;color:#548F9A;z-index:1}
+
+/* 二维码位于标题下方，放大并居中展示。 */
+.nurse-code__scroll>.nurse-qr-wrap{margin:16px auto 18px;text-align:center}
+.nurse-code__scroll>.nurse-qr-wrap .nurse-qr{width:148px;height:148px;margin:0 auto 8px}
+.nurse-code__scroll>.nurse-qr-wrap .nurse-qr__caption{font-size:12px;line-height:19px;text-align:center}
+.nurse-steps+.code-card{margin-top:16px}
+
+.report-save{margin:18px 0 6px;width:100%;height:42px;background:#009BBF;border:0;border-radius:8px;color:white;font:500 15px var(--font);cursor:pointer}
+.report-image-dialog{width:calc(100vw - 40px);max-width:335px;max-height:86dvh;padding:0;border:0;border-radius:12px;background:white;color:#333;font-family:var(--font)}
+.report-image-dialog::backdrop{background:rgba(0,0,0,.6)}.report-image-dialog[open]{display:flex;flex-direction:column}
+.report-image-dialog header{display:flex;align-items:center;padding:12px 15px;border-bottom:1px solid #eee;flex:none}.report-image-dialog h2{flex:1;font-size:16px;line-height:24px;margin:0}.report-image-dialog header button{border:0;background:none;font-size:25px;cursor:pointer}
+.report-image-scroll{min-height:0;overflow:auto;padding:12px 15px;background:#F2F5F6}.report-image-scroll p{font-size:12px;line-height:19px;margin:0 0 10px;color:#666}.report-image-scroll img{display:block;width:100%;height:auto}.report-image-scroll img[hidden]{display:none}
+.report-image-dialog footer{display:flex;flex-direction:column;gap:8px;align-items:center;padding:12px 15px;flex:none}.report-image-dialog footer button{width:100%;height:40px;border:0;border-radius:6px;background:#009BBF;color:white;font:500 15px var(--font);cursor:pointer}.report-image-dialog footer button:disabled{opacity:.5}.report-image-dialog a{font-size:12px;color:#009BBF}
+/* 退出提醒弹窗（参照 image.png）：青色感叹号徽标 + 左对齐标题 + 双胶囊按钮 */
+.exit-confirm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;width:calc(100vw - 64px);max-width:312px;border:0;border-radius:20px;background:#FFF;box-shadow:0 16px 44px rgba(23,49,58,.20);text-align:left;font-family:var(--font);padding:22px 22px 20px;overflow:visible}
+.exit-confirm::backdrop{background:rgba(17,34,40,.48)}
+.exit-confirm__head{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.exit-confirm__badge{flex:none;width:18px;height:18px;border-radius:50%;background:#4499BB;color:#FFF;font-size:12px;line-height:18px;font-weight:700;text-align:center}
+.exit-confirm__head h2{margin:0;font-size:16px;line-height:22px;font-weight:700;color:#1A1A1A}
+.exit-confirm p{font-size:13.5px;line-height:22px;color:#8A8F94;margin:0 0 22px}
+.exit-confirm__row{display:flex;gap:10px}
+.exit-confirm__skip{flex:1;height:44px;border:0;background:#FFF;border-radius:999px;color:#8A8F94;font-size:14px;cursor:pointer;font-family:var(--font)}
+.exit-confirm__skip:active{background:#F5F7F8}
+.exit-confirm__btn{flex:1;height:44px;border:0;border-radius:999px;background:#4499BB;color:#FFF;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--font);display:flex;align-items:center;justify-content:center;gap:6px}
+.exit-confirm__btn svg{width:16px;height:16px}
+.exit-confirm__btn:active{background:#3A89A8}
+
+/* 评估码收进第一步，二维码归入第二步。 */
+.step-code-row{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:30px}
+.nurse-steps .step-code-row>b{font-size:13px;white-space:nowrap}
+.step-code-actions{display:flex;align-items:center;gap:5px;flex:none}
+.step-code-actions small{font-size:10px;line-height:16px;color:#548F9A;white-space:nowrap}
+.step-copy{display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:5px 6px;border:0;border-radius:5px;background:#009BBF;color:#FFF;font:400 11px/16px var(--font);cursor:pointer}
+.nurse-steps .step-copy span{color:inherit;font-size:11px;line-height:16px}
+.step-copy .copy-icon{width:13px;height:13px}
+.step-copy:hover{filter:brightness(1.16)}
+.nurse-steps .nurse-qr-wrap{margin:14px 0 4px;position:relative;left:-21px}
+.nurse-steps .nurse-qr{width:148px;height:148px;margin:0 auto 7px}
+.nurse-steps .nurse-qr__caption{text-align:center;font-size:12px;line-height:19px}
+
+/* 双版对比入口与参考图风格。 */
+.nurse-variant-switch{display:flex;gap:3px;width:max-content;padding:3px;background:#EDF3F4;border-radius:20px;margin:0 auto 16px}
+.nurse-variant-switch button{padding:5px 12px;border:0;border-radius:16px;background:none;font:400 11px/16px var(--font);color:#666;cursor:pointer}
+.nurse-variant-switch button[aria-pressed="true"]{background:#FFF;color:#007F9E;box-shadow:0 1px 4px #0000000d}
+.nurse-code[data-variant="reference"]{max-width:335px;width:calc(100vw - 40px);background:#FFF}
+.nurse-code[data-variant="reference"] .nurse-code__scroll{padding:42px 0 0;background:#FFF}
+.nurse-code[data-variant="reference"] .nurse-variant-switch{margin-bottom:10px}
+.nurse-reference-hero{height:122px;background:linear-gradient(120deg,#E0F5F1,#CEFAED);display:flex;justify-content:center;overflow:hidden}
+.nurse-reference-hero img{height:100%;width:auto;object-fit:contain}
+.nurse-reference-body{padding:16px 15px 10px}
+.nurse-code .nurse-reference-body h2{font-size:16px;line-height:24px;color:#286C78;text-align:center;margin:0 0 6px}
+.nurse-reference-intro{font-size:11px;line-height:18px;color:#666;text-align:center;margin:0 0 13px}
+.nurse-reference-step{border-radius:10px;background:#EFF8F9;padding:0 10px 11px;margin-bottom:12px}
+.nurse-code .nurse-reference-step h3{display:inline-block;font-size:12px;line-height:19px;font-weight:500;color:#286C78;background:#DCEFF1;border-radius:8px 0 8px 0;padding:4px 9px;margin:0 0 10px -10px}
+.nurse-reference-code{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.nurse-reference-code b{font-size:12px;font-weight:500;line-height:19px}.nurse-reference-code b span{white-space:nowrap}
+.nurse-reference-code button{display:flex;align-items:center;gap:3px;border:0;border-radius:18px;padding:5px 8px;background:#009BBF;color:#FFF;font:400 11px/16px var(--font);cursor:pointer;flex:none}.nurse-reference-code .copy-icon{width:14px;height:14px}
+.nurse-reference-step p{font-size:11px;line-height:18px;color:#777;margin:8px 0 0}
+.nurse-reference-qr{display:block;width:105px;height:105px;margin:0 auto}.nurse-reference-step .nurse-reference-qrhint{text-align:center;margin:5px 0 10px}
+.nurse-reference-account{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:7px;background:#FFF;border-radius:7px;font-size:10px;line-height:17px}.nurse-reference-account b{font-weight:500;white-space:nowrap}.nurse-reference-account button{border:1px solid #ddd;background:white;border-radius:4px;padding:3px 5px;font:400 10px var(--font);white-space:nowrap;cursor:pointer}
+.nurse-reference-primary{width:100%;height:40px;border:0;border-radius:6px;background:#009BBF;color:#FFF;font:500 14px var(--font);cursor:pointer}
+.nurse-reference-dismiss{width:100%;border:0;background:none;padding:11px;color:#888;font:400 12px/18px var(--font);cursor:pointer}
+
+/* 仅保留参考版，插画贴顶；压缩布局，无需滚动。 */
+.nurse-code[data-variant="reference"]{overflow:hidden;max-height:calc(100dvh - 48px);border-radius:16px}
+.nurse-code[data-variant="reference"] .nurse-code__scroll{padding:0;max-height:none;height:auto;overflow:hidden;background:white}
+.nurse-code__close{z-index:2;right:9px;top:8px;width:28px;height:28px;font-size:24px;background:rgba(255,255,255,.75)}
+.nurse-reference-hero{height:clamp(52px,12dvh,105px)}
+.nurse-reference-body{padding:11px 14px 3px}
+.nurse-code .nurse-reference-body h2{font-size:16px;line-height:22px;margin:0 0 5px}
+.nurse-reference-intro{font-size:11px;line-height:17px;margin:0 0 10px}
+.nurse-reference-step{padding:0 10px 10px;margin-bottom:10px}
+.nurse-code .nurse-reference-step h3{font-size:11px;line-height:17px;padding:4px 8px;margin-bottom:8px}
+.nurse-reference-qr{width:clamp(76px,15dvh,116px);height:clamp(76px,15dvh,116px)}
+.nurse-reference-step .nurse-reference-qrhint{margin:5px 0 7px}
+.nurse-reference-step p{font-size:11px;line-height:17px;margin:6px 0 0}
+.nurse-reference-dismiss{padding:7px;font-size:12px;line-height:18px}
+@media(max-height:600px){.nurse-reference-body{padding:8px 12px 2px}.nurse-code .nurse-reference-body h2{font-size:14px;line-height:20px}.nurse-reference-intro{font-size:10px;line-height:15px;margin-bottom:7px}.nurse-reference-step{margin-bottom:7px;padding-bottom:7px}.nurse-reference-step p{font-size:10px;line-height:15px}.nurse-reference-step .nurse-reference-qrhint{margin:4px 0}.nurse-reference-dismiss{padding:5px;font-size:11px}}
+
+/* 按参考图比例：上下露出报告，内容结束后不额外占位。 */
+.nurse-code[data-variant="reference"]{width:calc(100vw - 32px);max-width:343px;height:auto;max-height:70dvh;margin:auto;overflow:hidden}
+.nurse-code[data-variant="reference"] .nurse-code__scroll{height:auto;max-height:none;overflow:hidden;padding:0}
+.nurse-reference-hero{height:clamp(74px,13dvh,114px);background:#DCF3EE}
+.nurse-reference-hero img{width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.nurse-reference-body{padding:10px 14px 0}
+.nurse-reference-step{background:#E0F0F2;margin-bottom:9px}
+.nurse-code .nurse-reference-step h3{background:#CBE7EA}
+.nurse-reference-dismiss{margin:0;padding:7px 0;font-size:11px;line-height:17px}
+@media(max-height:700px){.nurse-reference-hero{height:74px}.nurse-reference-qr{width:82px;height:82px}.nurse-code .nurse-reference-body h2{font-size:14px;line-height:20px}.nurse-reference-intro{font-size:10px;line-height:15px;margin-bottom:7px}.nurse-reference-body{padding-top:8px}.nurse-reference-step p{font-size:10px;line-height:15px}.nurse-reference-step{padding-bottom:7px;margin-bottom:7px}}
+
+/* 参考图精确版：窄卡片、背景露出、插画贴顶、步骤卡片使用浅青色。 */
+.nurse-code[data-variant="reference"]{width:calc(100vw - 64px);max-width:320px;max-height:calc(100dvh - 112px);height:auto;overflow:hidden;border-radius:15px}
+.nurse-code[data-variant="reference"] .nurse-code__scroll{padding:0;max-height:none;height:auto;overflow:hidden;background:#FFF}
+.nurse-reference-hero{height:clamp(76px,14dvh,108px);background:#E8F8F8;border-radius:15px 15px 0 0}
+.nurse-reference-hero img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.nurse-reference-body{padding:11px 13px 0}
+.nurse-code .nurse-reference-body h2{color:#007F8F;font-weight:700;font-size:15px;line-height:22px}
+.nurse-reference-intro{color:#666;font-size:10px;line-height:16px;margin-bottom:8px}
+.nurse-reference-step{background:#EBF7F7;border-radius:9px;padding:0 9px 8px;margin-bottom:8px}
+.nurse-code .nurse-reference-step h3{background:#CDEBED;color:#007F8F;font-weight:700;font-size:11px;line-height:17px;padding:3px 7px;margin-left:-9px;margin-bottom:7px}
+.nurse-reference-code b{color:#203B45;font-size:11px}.nurse-reference-code button{background:#009BBF;padding:4px 7px;font-size:10px}
+.nurse-reference-step p{font-size:10px;line-height:15px;margin-top:5px}
+.nurse-reference-qr{width:88px;height:88px}.nurse-reference-step .nurse-reference-qrhint{margin:4px 0 6px}
+.nurse-reference-dismiss{font-size:14px;line-height:21px;padding:8px 0 10px;color:#666}
+.nurse-code__close{position:absolute;z-index:3;right:8px;top:7px;width:25px;height:25px;padding:0;border:0;border-radius:0;background:transparent;color:#59686B;font-size:25px;line-height:24px;cursor:pointer}
+
+.nurse-reference-step:last-of-type>p:last-child{font-size:12px;line-height:18px}
+@media(max-height:700px){.nurse-reference-hero{height:76px}.nurse-reference-body{padding-top:8px}.nurse-reference-qr{width:78px;height:78px}.nurse-reference-step:last-of-type>p:last-child{font-size:11px;line-height:17px}.nurse-reference-dismiss{font-size:13px;line-height:19px;padding:6px 0 8px}}
+
+.report-save-card{margin:16px 0 12px;padding:13px 12px;border:1px solid #B8D9DF;border-radius:10px;background:linear-gradient(135deg,#F0FAFA,#FFFFFF);box-shadow:0 3px 9px #315E6A0A}
+.report-save-card__head{display:flex;align-items:flex-start;gap:8px}.report-save-card__head>svg{width:22px;height:22px;flex:none;color:#283C43;margin-top:1px}.report-save-card h3{font-size:14px;font-weight:600;line-height:21px;margin:0}.report-save-card__head p{font-size:10px;line-height:16px;color:#777;margin:2px 0 0}
+.report-save-card__row{display:flex;align-items:center;gap:10px;margin-top:12px}.report-save-thumb{height:78px;flex:0 0 110px;background:#E6F3F5;overflow:hidden;border-radius:7px;position:relative;text-align:center;padding-top:5px}.report-save-thumb img{display:block;width:58px;height:auto;margin:0 auto;box-shadow:0 1px 7px #587C8922}.report-save-thumb span{position:absolute;right:0;top:0;background:#5DA6B1;color:white;font-size:10px;padding:1px 5px;border-radius:0 6px 0 5px}
+.report-save-card__action{flex:1;min-width:0}.report-save-card__action button{display:block;width:100%;height:36px;padding:0 5px;border:0;border-radius:7px;background:#009BBF;color:#FFF;font:500 12px var(--font);cursor:pointer;white-space:nowrap}.report-save-card__action p{font-size:10px;line-height:16px;color:#999;text-align:center;margin:5px 0 0}
+
+/* 顶图按参考原比例完整呈现，末尾不额外留白。 */
+.nurse-code[data-variant="reference"]{position:fixed;top:50%;left:50%;right:auto;bottom:auto;margin:0;max-height:none;transform:translate(-50%,-50%) scale(var(--nurse-scale,1));transform-origin:center}
+.nurse-reference-hero{height:auto;min-height:0;aspect-ratio:568/250;display:block;overflow:hidden}
+.nurse-reference-hero img{width:100%;height:auto;object-fit:contain;object-position:center;display:block}
+.nurse-reference-body{padding-bottom:0}
+.nurse-reference-dismiss{display:block;margin:0;padding:7px 0 0;line-height:21px}
+.nurse-reference-codehint{font-size:10px;line-height:15px;color:#777;margin:6px 0 0}
+
+/* 暂不咨询居中、适度留出上下触控空间。 */
+.nurse-reference-dismiss{display:flex;align-items:center;justify-content:center;width:100%;min-height:35px;padding:8px 0;margin:0;font-size:12px;line-height:19px}
+/* 保存入口按参考图使用垂直浅蓝渐变。 */
+.report-save-card{background:linear-gradient(180deg,#EEF8FA 0%,#F9FDFD 52%,#FFFFFF 100%);padding:13px 11px 12px;border-radius:10px;border-color:#B7D8DE}
+.report-save-card__head{align-items:center;gap:8px}.report-save-card__head>svg{display:block;width:23px;height:23px;flex:0 0 23px;margin:0;overflow:visible}
+.report-save-card h3{font-size:14px;line-height:21px}
+.report-save-card__row{gap:10px;margin-top:13px}.report-save-thumb{height:83px;flex-basis:118px;background:linear-gradient(180deg,#E6F2F4,#EFF7F8);padding-top:5px}.report-save-thumb img{width:65px;height:auto;box-shadow:0 2px 8px rgba(53,92,105,.18)}
+.report-save-thumb span{font-size:10px;line-height:16px;padding:0 5px;border-radius:0 0 0 4px;background:#5BA4B0}
+.report-save-card__action button{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;height:35px;border-radius:7px}.report-save-card__action button svg{width:17px;height:17px;flex:none}
+.report-save-card__action p{margin-top:5px;font-size:10px;line-height:16px;white-space:nowrap}
+/* 独立白色缩略预览弹窗，背景不置灰，下载按钮置于图片旁。 */
+.report-image-dialog{position:fixed;top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);margin:0;width:calc(100vw - 40px);max-width:335px;max-height:86dvh;border:1px solid #E1E8EB;box-shadow:0 12px 40px rgba(24,64,79,.24);background:#FFF}
+.report-image-dialog::backdrop{background:transparent}
+.report-image-dialog>p{font-size:11px;line-height:17px;color:#777;margin:10px 14px 0}
+.report-image-content{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;min-height:0;flex:1;overflow:hidden}
+.report-image-scroll{flex:1;min-width:0;overflow:hidden;padding:9px;background:#F2F7F8;border-radius:7px;display:flex;align-items:flex-start;justify-content:center}
+.report-image-scroll img{display:block;width:100%;height:auto;max-height:60dvh;object-fit:contain;object-position:top}
+.report-image-download{display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 0 42px;text-decoration:none;padding:10px 5px;background:#EDFAFC;border:1px solid #D9EEF2;border-radius:7px;color:#009BBF;font-size:11px;line-height:17px}
+.report-image-download svg{width:21px;height:21px}
+.report-image-dialog footer{padding:5px 14px 12px}
+
+/* 关闭按钮不显示自动聚焦方框；暂不咨询略向上收紧。 */
+.nurse-code .nurse-code__close:focus-visible{outline:none;color:#009BBF}
+.nurse-reference-dismiss{min-height:31px;padding:4px 0 8px;line-height:19px;font-size:12px}
+/* 长图预览清晰呈现，图片区域可滚动查看细节。 */
+.report-image-content{min-height:100px;max-height:64dvh;align-items:flex-start}
+.report-image-scroll{overflow-y:auto;max-height:62dvh;display:block}
+.report-image-scroll img{max-height:none;width:100%;height:auto;object-fit:contain}
+/* 保存入口按 8E0B827F 参考图重做。 */
+.report-save-card{padding:11px 12px;border-color:#B5D8DE;background:linear-gradient(180deg,#EEF9FA,#FFFFFF);min-height:76px}
+.report-save-card__head{display:flex;align-items:center;gap:8px;position:relative}.save-card-icon{width:34px;height:34px;flex:none;color:#2E919C;overflow:visible}.report-save-card h3{font-size:14px;line-height:20px;color:#25515A;font-weight:600;margin:0}.report-save-card__head>div:nth-child(2)>p{font-size:11px;line-height:16px;color:#777;margin:0}.report-save-card__head>div:nth-child(2)>span{display:inline-block;margin-top:2px;padding:1px 7px;border-radius:8px;background:#E0F1F1;color:#4D8891;font-size:10px;line-height:15px}
+.report-save-card .save-card-action{margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:3px;flex:none}.save-card-action button{display:flex;align-items:center;justify-content:center;gap:5px;height:35px;min-width:103px;padding:0 10px;border:0;border-radius:20px;background:#009BBF;color:#FFF;font:500 13px var(--font);cursor:pointer;box-shadow:0 3px 8px #009BBF26}.save-card-action button svg{width:17px;height:17px}.save-card-action small{font-size:10px;line-height:14px;color:#999}
+
+
+.report-save-card .save-card-icon{display:block;width:36px;height:36px;flex:0 0 36px;object-fit:contain}
+.save-card-hit{display:block;flex:0 0 36px;width:36px;height:36px;padding:0;border:0;background:none;cursor:pointer}
+.save-card-hit:focus-visible{outline:2px solid #009BBF;outline-offset:2px}
+
+/* 护士弹窗内容结束即收口。 */
+.nurse-reference-body{padding-bottom:0}.nurse-reference-step:last-child{margin-bottom:0}
+/* 保存卡片右侧按键垂直居中，不再显示辅助小字。 */
+.report-save-card .save-card-action{align-self:center;justify-content:center;margin-left:auto}
+/* 大尺寸、无边框的可滚动长图预览。 */
+.report-image-dialog{width:calc(100vw - 32px);max-width:750px;height:90dvh;max-height:90dvh;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+.report-image-dialog::backdrop{background:rgba(0,0,0,.6)}
+.report-image-dialog[open]{display:flex;flex-direction:column;gap:0}
+.report-image-dialog>.report-image-scroll{flex:1;min-height:0;max-height:none;overflow-y:auto;padding:0;background:transparent;border-radius:0;display:block}
+.report-image-dialog .report-image-scroll img{display:block;width:100%;height:auto;max-height:none;margin:0;object-fit:contain}
+.report-image-dialog>.report-image-close{position:absolute;z-index:2;right:0;top:0;transform:translateY(-100%);width:30px;height:30px;padding:0;border:0;background:transparent;color:#FFF;font:28px/28px var(--font);cursor:pointer}
+.report-image-dialog>p{flex:none;margin:0;padding:16px;background:#FFF;font-size:12px;line-height:20px;color:#666}
+.report-image-dialog>footer{flex:none;display:flex;justify-content:center;padding:12px 0 0;background:transparent}
+.report-image-dialog .report-image-download{display:flex;align-items:center;justify-content:center;width:210px;max-width:100%;height:42px;border:0;border-radius:7px;background:#009BBF;color:#FFF;text-decoration:none;font:500 15px/22px var(--font);padding:0}
+
+/* 评估码卡片底部保留轻量留白。 */
+.nurse-reference-body{padding-bottom:12px}
+/* 长图底部仅显示保存图标。 */
+.report-image-dialog footer .report-save-icon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#009BBF;color:#FFF;cursor:pointer}
+.report-save-icon svg{width:24px;height:24px;display:block}
+.report-image-dialog footer .report-save-icon:disabled{opacity:.45;cursor:wait}
+.report-image-dialog footer .report-save-icon:focus-visible{outline:2px solid white;outline-offset:3px}
+
+/* 卡片右上角的查看、保存入口，悬停显示原生提示。 */
+.hero{position:relative}.hero__heading{padding-right:65px}
+.hero__actions{position:absolute;right:12px;top:13px;display:flex;align-items:center;gap:5px}
+.hero__icon{position:relative;display:flex;align-items:center;justify-content:center;flex:none;width:27px;height:27px;padding:4px;border:0;border-radius:5px;background:transparent;color:#7A8B90;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.hero__icon svg{display:block;width:19px;height:19px}.hero__icon:hover,.hero__icon:active{color:#009BBF;background:#EDFAFC;transition:none}.hero__icon:focus-visible{outline:none}
+/* 图标说明气泡：即时出现、松手即逝、无边框 */
+.hero__icon::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);right:-6px;padding:4px 8px;border:0;border-radius:5px;background:#253946;color:#FFF;font-size:11px;line-height:16px;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;z-index:6}
+.hero__icon:hover::after,.hero__icon:active::after{opacity:1;visibility:visible}
+/* 保存卡片仅保留标题、图标与保存按钮。 */
+.report-save-card{border:0;box-shadow:none;min-height:65px}.report-save-card__head{min-height:41px}
+/* 图标与标题整体在卡片内水平居中。 */
+.report-save-card__head{justify-content:center}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="phone" id="phone">
+    <header class="topbar">
+      <button class="topbar__back" id="backBtn" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="topbar__title">体重健康评估报告</div>
+      <button class="topbar__more" id="moreBtn" aria-label="切换样本"><span></span><span></span><span></span></button>
+    </header>
+
+    <main class="page" id="view"></main>
+
+    <footer class="paybar" id="paybar"><div class="paybar__row"><button class="btn btn--ghost" id="svcBtn" type="button" disabled aria-disabled="true">邀请亲友评估</button><button class="btn" id="ctaBtn" type="button">真人护士答疑</button></div></footer>
+
+    <div class="sheet" id="sheet" hidden>
+      <div class="sheet__box">
+        <div class="sheet__hd">
+          <div>
+            <div class="sheet__t">切换评测样本</div>
+            <div class="sheet__sub">数据来自 2026-12-07 首诊样例集</div>
+          </div>
+          <button class="topbar__more" id="sheetClose" aria-label="关闭"><span></span><span></span><span></span></button>
+        </div>
+        <div class="sheet__list" id="sheetList"></div>
+      </div>
+    </div>
+
+    <dialog class="login-reminder" id="loginReminder" aria-labelledby="loginReminderTitle" aria-describedby="loginReminderText">
+      <div class="login-reminder__body"><h2 id="loginReminderTitle">登录后保留报告</h2><p id="loginReminderText">未登录可能导致报告内容遗失。建议先登录，方便后续查看。</p></div>
+      <div class="login-reminder__actions"><button id="leaveReportBtn" type="button">暂不登录，继续离开</button><button id="loginReportBtn" type="button" autofocus>去登录</button></div>
+    </dialog>
+
+    <dialog class="nurse-code" id="nurseCode" data-variant="reference" aria-labelledby="nurseReferenceTitle">
+      <div class="nurse-code__scroll">
+        <button class="nurse-code__close" id="nurseCodeClose" type="button" aria-label="关闭">×</button>
+        <section id="nurseReferencePanel">
+          <div class="nurse-reference-hero"><img src="nurse-header-clean.webp" alt="护士查看健康评估信息插画"></div>
+          <div class="nurse-reference-body">
+            <h2 id="nurseReferenceTitle">添加专属护士 · 咨询体重管理套餐</h2>
+            <p class="nurse-reference-intro">发送报告ID给护士，获取针对您个人真实情况的健康建议</p>
+            <section class="nurse-reference-step"><h3>步骤 1：复制报告ID</h3><div class="nurse-reference-code"><b>您的报告ID：<span>A8K2 M9P6</span></b><button id="referenceCopyCode" type="button">复制 <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="12" height="13" rx="2"/><rect x="3" y="8" width="12" height="13" rx="2"/></svg></button></div></section>
+            <section class="nurse-reference-step"><h3>步骤 2：添加护士并开始咨询</h3><img class="nurse-reference-qr" src="../Assessment-report/qr-assistant.png" alt="专属护士二维码"><p class="nurse-reference-qrhint">长按二维码识别添加</p></section>
+            
+          </div>
+        </section>
+      </div>
+    </dialog>
+
+<dialog class="report-image-dialog" id="reportImageDialog" aria-label="报告长图预览"><button class="report-image-close" id="closeReportImage" type="button" aria-label="关闭长图预览">×</button><p id="reportImageStatus" role="status"></p><div class="report-image-scroll"><img id="reportImagePreview" alt="完整报告长图，可滑动预览或长按保存" hidden></div><footer><button class="report-save-icon" id="saveReportImage" type="button" aria-label="保存报告到相册" title="保存到相册"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg></button></footer></dialog>
+
+<dialog class="exit-confirm" id="exitConfirm" aria-label="退出提醒"><div class="exit-confirm__head"><span class="exit-confirm__badge">!</span><h2>报告尚未保存</h2></div><p>退出后将无法找回本次生成的评估报告，<br>建议先保存再离开。</p><div class="exit-confirm__row"><button class="exit-confirm__skip" id="exitLeaveBtn" type="button">仍要退出</button><button class="exit-confirm__btn" id="exitSaveBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg>保存报告</button></div></dialog>
+    <div class="toast" id="toast" hidden></div>
+  </div>
+</div>
+<script src="../../shared.js"></script>
+<script src="report-data.js?v=20261215p"></script>
+<script src="report.js?v=20261222-scroll-icon"></script>
+<script src="report-export.js?v=20261222-guide-poster9"></script>
+<script id="report-exit-no-login">
+(function(){
+  var back=document.getElementById('backBtn');
+  back.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();var d=document.getElementById('exitConfirm');if(d&&!d.open)d.showModal();},true);
+  document.getElementById('exitLeaveBtn').addEventListener('click',function(){document.getElementById('exitConfirm').close();location.href='../Referral-entry/index.html';});
+  document.getElementById('exitSaveBtn').addEventListener('click',function(){document.getElementById('exitConfirm').close();var sv=document.querySelector('[data-save-report]');if(sv)sv.click();});
+  var copy=document.getElementById('referenceCopyCode');
+  copy.addEventListener('click',async function(e){
+    e.preventDefault();e.stopImmediatePropagation();var code='A8K2 M9P6';
+    try{if(navigator.clipboard){await navigator.clipboard.writeText(code);var label=copy.firstChild;label.textContent='已复制 ';setTimeout(function(){label.textContent='复制 ';},1500);}else window.prompt('复制报告ID',code);}
+    catch(err){window.prompt('复制报告ID',code);}
+  },true);
+})();
+</script>
+</body>
+</html>

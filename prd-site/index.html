@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>体重管理随访评估问卷【更新】（REQ-WL-PLAN-04）</title>
+<style>
+  :root{
+    --bg:#f5f7f8; --card:#fff; --ink:#1a1a1a; --ink2:#4a5560; --muted:#8a959e;
+    --line:#e4e9ec; --brand:#009bbf; --brand-soft:#e8f7fb; --accent:#007c99;
+    --code-bg:#f0f4f6; --shadow:0 1px 3px rgba(16,42,54,.06),0 8px 30px rgba(16,42,54,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink2);line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  .layout{max-width:1180px;margin:0 auto;padding:32px 24px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px}
+  /* side nav */
+  aside{position:sticky;top:32px;align-self:start}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:22px;padding:0 4px}
+  .brand .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#00c2b8);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;box-shadow:0 4px 12px rgba(0,155,191,.25)}
+  .brand b{font-size:15px;color:var(--ink);letter-spacing:.3px}
+  nav a{display:block;padding:9px 12px;border-radius:8px;color:var(--ink2);text-decoration:none;font-size:14px;margin-bottom:3px;transition:.15s}
+  nav a:hover{background:var(--brand-soft);color:var(--accent)}
+  nav a .n{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:8px}
+  .nav-label{font-size:11px;letter-spacing:1.5px;color:var(--muted);padding:0 12px;margin:18px 0 8px;text-transform:uppercase}
+  /* main */
+  main{min-width:0}
+  .hero{background:linear-gradient(135deg,#009bbf,#007c99);border-radius:18px;padding:34px 36px;color:#fff;box-shadow:0 12px 34px rgba(0,124,153,.22);margin-bottom:22px}
+  .hero .req{display:inline-block;font-size:12px;letter-spacing:1px;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:99px;margin-bottom:14px}
+  .hero h1{font-size:27px;line-height:1.4;font-weight:650;margin-bottom:8px;letter-spacing:.2px}
+  .hero p{font-size:14px;opacity:.9}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:14px;overflow:hidden;margin-bottom:28px;box-shadow:var(--shadow)}
+  .meta div{background:var(--card);padding:16px 18px}
+  .meta .k{font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:5px}
+  .meta .v{font-size:14px;color:var(--ink);font-weight:550;word-break:break-word}
+  .meta .v code{font-size:12px}
+  section{background:var(--card);border-radius:16px;padding:30px 34px;margin-bottom:22px;box-shadow:var(--shadow)}
+  h2{font-size:20px;color:var(--ink);margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid var(--brand-soft);display:flex;align-items:center;gap:11px}
+  h2 .idx{display:inline-flex;width:28px;height:28px;border-radius:8px;background:var(--brand);color:#fff;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+  h3{font-size:16px;color:var(--ink);margin:26px 0 14px}
+  p.note{background:var(--brand-soft);border-left:3px solid var(--brand);padding:12px 16px;border-radius:0 8px 8px 0;margin-bottom:12px;font-size:14px}
+  p.rule{padding:10px 0 18px;color:var(--ink2);font-size:14px}
+  strong{color:var(--ink);font-weight:600}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;background:var(--code-bg);border:1px solid var(--line);padding:1px 6px;border-radius:5px;font-size:12.5px;color:#b03a6b}
+  .flow{margin-bottom:24px}
+  .flow h4{font-size:15px;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .flow h4::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand)}
+  ol.steps{list-style:none;counter-reset:s}
+  ol.steps li{position:relative;padding:9px 0 9px 40px;font-size:14px;border-left:1px dashed var(--line);margin-left:12px}
+  ol.steps li:last-child{border-left-color:transparent}
+  ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:-13px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--brand-soft);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+  .tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px}
+  th{background:#f7fafb;color:var(--ink);font-weight:600;text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#fafcfd}
+  td.k{color:var(--ink);font-weight:550;white-space:nowrap}
+  .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;background:var(--brand-soft);color:var(--accent);white-space:nowrap}
+  .tag.g{background:#eaf8f1;color:#1a8a5a}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 0}
+  @media(max-width:900px){
+    .layout{grid-template-columns:1fr;padding:18px 14px 50px}
+    aside{position:static}.brand{margin-bottom:10px}nav{display:flex;flex-wrap:wrap;gap:6px}nav a{margin:0}.nav-label{display:none}
+    .meta{grid-template-columns:repeat(2,1fr)}section{padding:22px 18px}.hero{padding:26px 22px}.hero h1{font-size:22px}
+  }
+  @media print{body{background:#fff}aside{display:none}.layout{display:block;max-width:none;padding:0}section{box-shadow:none;border:1px solid var(--line)}.hero{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand"><div class="mark">P</div><b>PRD 文档</b></div>
+    <div class="nav-label">目录</div>
+    <nav>
+      <a href="#meta"><span class="n">01</span>文档信息</a>
+      <a href="#scope"><span class="n">02</span>范围与流程</a>
+      <a href="#questions"><span class="n">03</span>功能需求</a>
+      <a href="#track"><span class="n">04</span>数据埋点</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <span class="req">REQ-WL-PLAN-04</span>
+      <h1>体重管理随访评估问卷【更新】</h1>
+      <p>科学减重 · 产品需求文档</p>
+    </div>
+
+    <div class="meta" id="meta">
+      <div><div class="k">项目</div><div class="v">科学减重</div></div>
+      <div><div class="k">版本</div><div class="v">v1.0</div></div>
+      <div><div class="k">日期</div><div class="v">2026-11-27</div></div>
+      <div><div class="k">状态</div><div class="v">待评审</div></div>
+    </div>
+
+    <section id="scope">
+      <h2><span class="idx">1</span>范围与流程</h2>
+      <p class="note">评估报告有效期为 7 天。页面直接用现有问卷组件，不做额外 UI 开发。</p>
+      <p class="rule">单选点中即跳下一题，多选停顿后自动跳；选项题没选时「下一题」置灰并提示「先选一项，再继续」。</p>
+
+      <div class="flow">
+        <h4>续药流程（renewal，续药提醒入口）</h4>
+        <ol class="steps">
+          <li>续药提醒 → 问卷页 <code>?report=renewal</code></li>
+          <li>一屏一题作答（12 题，条件题动态跳过）</li>
+          <li>提交前汇总，逐题可改（修改后「保存并返回」回汇总）</li>
+          <li>确认提交 → <strong>中转页</strong>：3 步文案（已收到你的问卷 / 正在核对用药记录 / 正在生成你的评估报告）逐条完成（约 3s，根据AI生成时长调整）</li>
+          <li>进入随访评估报告页。本页只做随访评估报告，不给分流，提示用户问卷信息将同步给医生用来评估下一阶段用药和药方开具。</li>
+        </ol>
+      </div>
+
+      <div class="flow">
+        <h4>日常流程（daily，查看更多入口）</h4>
+        <ol class="steps">
+          <li>查看更多 → More → 评估报告列表 → 随访评估报告 <code>?report=daily</code></li>
+          <li>一屏一题作答（12 题，条件题动态跳过）</li>
+          <li>提交前汇总，逐题可改（修改后「保存并返回」回汇总）</li>
+          <li>确认提交 → <strong>中转页</strong>：3 步文案（已收到你的问卷 / 正在核对用药记录 / 正在生成你的评估报告）逐条完成（约 3s，根据AI生成时长调整）</li>
+          <li>进入随访评估报告页。本页只做随访评估报告，不给分流</li>
+        </ol>
+      </div>
+
+      <h3>页面清单</h3>
+      <div class="tw"><table>
+        <thead><tr><th>页面</th><th>入口</th><th>核心元素</th><th>出口</th></tr></thead>
+        <tbody>
+          <tr><td class="k">随访问卷页</td><td>续药提醒（renewal）/ 报告页空态（daily）</td><td>姓名栏、进度条、一屏一题、上一题/下一题</td><td>汇总页</td></tr>
+          <tr><td class="k">确认提交页</td><td>「提交问卷」</td><td>逐题答案 + 修改按钮</td><td>答题页 / 中转页</td></tr>
+          <tr><td class="k">提交中转页</td><td>确认提交</td><td>3 步文案逐条完成（约 3s，根据AI生成时长调整）</td><td>报告页（按来源 renewal / daily）</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="questions">
+      <h2><span class="idx">2</span>功能需求</h2>
+      <h3>2.1 题目配置（12 题，demo 现行口径）</h3>
+      <div class="tw"><table>
+        <thead><tr><th>#</th><th>key</th><th>题干</th><th>题型</th><th>选项/规则</th><th>必填/条件</th></tr></thead>
+        <tbody>
+          <tr><td class="k">1</td><td><code>body</code></td><td>你现在的体重和腰围？</td><td><span class="tag">数字</span></td><td>体重 / 腰围</td><td>体重必填</td></tr>
+          <tr><td class="k">2</td><td><code>appetite</code></td><td>用药后食欲下降维持多长时间？</td><td><span class="tag">单选</span></td><td>维持一整周 / 维持3-5天 / 维持1-2天 / 食欲下降不明显</td><td>必填</td></tr>
+          <tr><td class="k">3</td><td><code>dis</code></td><td>你最近用药后有没有出现以下身体不适</td><td><span class="tag">多选</span></td><td>没有不适 / 反胃/恶心 / 呕吐 / 腹胀/反酸/爱打嗝 / 腹泻 / 便秘 / 乏力/头晕 / 心慌、感觉心跳变快 / 皮肤过敏/起疹 / 其他</td><td>必填；互斥「没有不适」</td></tr>
+          <tr><td class="k">3.1</td><td><code>disLevel</code></td><td>附加题（1）最难受的那几天，以下哪句话最能描述你的感受</td><td><span class="tag">单选</span></td><td>轻微不适 / 明显不适，可以忍受 / 严重不适，已经影响进食或日常生活</td><td>条件：Q3 有不适；必填</td></tr>
+          <tr><td class="k">3.2</td><td><code>disDuration</code></td><td>附加题（2）最难受的那几天，以下哪句话最能描述你的感受</td><td><span class="tag">单选</span></td><td>开始几天出现过，现已缓解 / 断断续续，时好时坏 / 一直持续到现在</td><td>条件：Q3 有不适；必填</td></tr>
+          <tr><td class="k">4</td><td><code>health</code></td><td>近期有没有以下这些情况出现</td><td><span class="tag">多选</span></td><td>开始服用新药或调整了原有药物 / 刚就医、住院或查出了新的疾病 / 备孕、怀孕或处于哺乳期 / 以上都没有</td><td>必填；互斥「以上都没有」</td></tr>
+          <tr><td class="k">4.1</td><td><code>medOpen</code></td><td>开始服用了哪些新药，或调整了哪些原有药物</td><td><span class="tag g">文本域</span></td><td>—</td><td>条件：Q4 勾「开始服用新药或调整了原有药物」</td></tr>
+          <tr><td class="k">4.2</td><td><code>dxOpen</code></td><td>具体因为什么就医、住院，或查出了什么疾病</td><td><span class="tag g">文本域</span></td><td>—</td><td>条件：Q4 勾「刚就医、住院或查出了新的疾病」</td></tr>
+          <tr><td class="k">5</td><td><code>dietHabits</code></td><td>以下哪些饮食习惯符合你的情况</td><td><span class="tag">多选</span></td><td>三餐规律，按时吃饭 / 喜欢吃蔬菜、水果 / 喜欢吃肉蛋奶或豆制品 / 经常吃蛋糕、甜点或油炸食品 / 经常吃宵夜 / 经常吃外卖或在外就餐 / 经常喝含糖饮料 / 会适当补充营养补剂 / 其他</td><td>必填</td></tr>
+          <tr><td class="k">6</td><td><code>lifeHabits</code></td><td>以下哪些生活习惯符合你的情况</td><td><span class="tag">多选</span></td><td>每天久坐超过 6 小时 / 每周规律运动 3 次以上 / 平时喝水少，经常忘 / 经常熬夜或睡不到6小时 / 入睡困难，容易醒或多梦 / 有吸烟习惯 / 经常饮酒或应酬多 / 其他</td><td>必填</td></tr>
+          <tr><td class="k">7</td><td><code>effect</code></td><td>你对目前的减重速度满意吗？</td><td><span class="tag">单选</span></td><td>满意 / 觉得有点慢 / 觉得太快 / 不确定</td><td>必填</td></tr>
+          <tr><td class="k">8</td><td><code>open</code></td><td>你还有什么想补充的？</td><td><span class="tag g">文本域</span></td><td>如果有漏针、自行调整剂量、停药想法，或新的血糖数据、饮食运动变化，可以写在这里帮助医生更全面地了解你。</td><td>选填</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="track">
+      <h2><span class="idx">3</span>数据埋点</h2>
+      <div class="tw"><table>
+        <thead><tr><th>事件名</th><th>说明</th><th>参数</th></tr></thead>
+        <tbody>
+          <tr><td class="k"><code>assess_start</code></td><td>进入评估问卷</td><td>assess_type(first/followup)、entry(card/list/share)、state(new/old)、is_guest</td></tr>
+          <tr><td class="k"><code>assess_step</code></td><td>完成一题</td><td>question_id、step、skipped</td></tr>
+          <tr><td class="k"><code>assess_complete</code></td><td>提交评估</td><td>duration、result_code、is_guest</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <footer>REQ-WL-PLAN-04 · 待评审 · 2026-11-27</footer>
+  </main>
+</div>
+</body>
+</html>

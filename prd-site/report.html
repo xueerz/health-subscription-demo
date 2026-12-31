@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>体重管理随访评估报告</title>
+<style>
+  :root{
+    --bg:#f5f7f8; --card:#fff; --ink:#1a1a1a; --ink2:#4a5560; --muted:#8a959e;
+    --line:#e4e9ec; --brand:#009bbf; --brand-soft:#e8f7fb; --accent:#007c99;
+    --code-bg:#f0f4f6; --shadow:0 1px 3px rgba(16,42,54,.06),0 8px 30px rgba(16,42,54,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink2);line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  .layout{max-width:1180px;margin:0 auto;padding:32px 24px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px}
+  aside{position:sticky;top:32px;align-self:start}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:22px;padding:0 4px}
+  .brand .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#00c2b8);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;box-shadow:0 4px 12px rgba(0,155,191,.25)}
+  .brand b{font-size:15px;color:var(--ink);letter-spacing:.3px}
+  nav a{display:block;padding:9px 12px;border-radius:8px;color:var(--ink2);text-decoration:none;font-size:14px;margin-bottom:3px;transition:.15s}
+  nav a:hover{background:var(--brand-soft);color:var(--accent)}
+  nav a .n{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:8px}
+  .nav-label{font-size:11px;letter-spacing:1.5px;color:var(--muted);padding:0 12px;margin:18px 0 8px;text-transform:uppercase}
+  main{min-width:0}
+  .hero{background:linear-gradient(135deg,#009bbf,#007c99);border-radius:18px;padding:34px 36px;color:#fff;box-shadow:0 12px 34px rgba(0,124,153,.22);margin-bottom:22px}
+  .hero .req{display:inline-block;font-size:12px;letter-spacing:1px;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:99px;margin-bottom:14px}
+  .hero h1{font-size:27px;line-height:1.4;font-weight:650;margin-bottom:8px;letter-spacing:.2px}
+  .hero p{font-size:14px;opacity:.9}
+  .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:14px;overflow:hidden;margin-bottom:28px;box-shadow:var(--shadow)}
+  .meta div{background:var(--card);padding:16px 18px}
+  .meta .k{font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:5px}
+  .meta .v{font-size:14px;color:var(--ink);font-weight:550}
+  section{background:var(--card);border-radius:16px;padding:30px 34px;margin-bottom:22px;box-shadow:var(--shadow)}
+  h2{font-size:20px;color:var(--ink);margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid var(--brand-soft);display:flex;align-items:center;gap:11px}
+  h2 .idx{display:inline-flex;width:28px;height:28px;border-radius:8px;background:var(--brand);color:#fff;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+  h3{font-size:16px;color:var(--ink);margin:26px 0 14px}
+  p.note{background:var(--brand-soft);border-left:3px solid var(--brand);padding:12px 16px;border-radius:0 8px 8px 0;margin-bottom:16px;font-size:14px}
+  strong{color:var(--ink);font-weight:600}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;background:var(--code-bg);border:1px solid var(--line);padding:1px 6px;border-radius:5px;font-size:12.5px;color:#b03a6b}
+  .flow{margin-bottom:22px}
+  .flow h4{font-size:15px;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .flow h4::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand)}
+  ol.steps{list-style:none;counter-reset:s}
+  ol.steps li{position:relative;padding:9px 0 9px 40px;font-size:14px;border-left:1px dashed var(--line);margin-left:12px}
+  ol.steps li:last-child{border-left-color:transparent}
+  ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:-13px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--brand-soft);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+  .empty{background:#fff8ec;border-left:3px solid #ff943e;padding:12px 16px;border-radius:0 8px 8px 0;font-size:14px}
+  .tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:600px}
+  th{background:#f7fafb;color:var(--ink);font-weight:600;text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#fafcfd}
+  td.k{color:var(--ink);font-weight:550;white-space:nowrap}
+  .formula{background:#f7fafb;border-radius:10px;padding:14px 16px;font-size:13.5px;margin-top:10px}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 0}
+  @media(max-width:900px){
+    .layout{grid-template-columns:1fr;padding:18px 14px 50px}
+    aside{position:static}.brand{margin-bottom:10px}nav{display:flex;flex-wrap:wrap;gap:6px}nav a{margin:0}.nav-label{display:none}
+    .meta{grid-template-columns:repeat(2,1fr)}section{padding:22px 18px}.hero{padding:26px 22px}.hero h1{font-size:22px}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand"><div class="mark">P</div><b>PRD 文档</b></div>
+    <div class="nav-label">目录</div>
+    <nav>
+      <a href="#meta"><span class="n">01</span>文档信息</a>
+      <a href="#scope"><span class="n">02</span>范围与流程</a>
+      <a href="#req"><span class="n">03</span>功能需求</a>
+      <a href="#track"><span class="n">04</span>数据埋点</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <span class="req">REQ-WL-PLAN-05</span>
+      <h1>体重管理随访评估报告</h1>
+      <p>科学减重 · 产品需求文档</p>
+    </div>
+
+    <div class="meta" id="meta">
+      <div><div class="k">项目</div><div class="v">科学减重</div></div>
+      <div><div class="k">版本</div><div class="v">v1.2</div></div>
+      <div><div class="k">日期</div><div class="v">2026-12-01</div></div>
+      <div><div class="k">状态</div><div class="v">待评审</div></div>
+    </div>
+
+    <section id="scope">
+      <h2><span class="idx">1</span>范围与流程</h2>
+      <p class="note">报告有效期为 7 天。页面复用首诊评估报告组件（UI 同源），采用「本地模板秒开 + 大模型生成专属内容覆盖」两段式渲染。</p>
+
+      <div class="flow">
+        <h4>续药流程（renewal，续药提醒入口）</h4>
+        <ol class="steps">
+          <li>问卷提交 → 随访评估报告页 <code>?report=renewal</code></li>
+          <li>先渲染本地模板 <code>copy</code>（秒开），同时调用大模型（DeepSeek flash）生成专属报告，返回后覆盖整页文案</li>
+          <li>正文：结论头 → 同步通知卡 → 01 减重效果 → 02 用药体验 → 弃针临时卡 → 03 生活方式 → 04 减重阶段 → 免责声明</li>
+          <li>底部唯一按钮【返回主页】</li>
+        </ol>
+      </div>
+
+      <div class="flow">
+        <h4>日常流程（daily，查看更多入口）</h4>
+        <ol class="steps">
+          <li>查看更多 → More → 评估报告列表 → 随访评估报告 <code>?report=daily</code></li>
+          <li>渲染逻辑同上，不展示同步通知卡</li>
+          <li>底部唯一按钮【返回主页】</li>
+        </ol>
+      </div>
+
+      <div class="flow">
+        <h4>空态</h4>
+        <p class="empty">无问卷答案 → 提示「先完成随访问卷」，底部按钮【去填写随访问卷】</p>
+      </div>
+    </section>
+
+    <section id="req">
+      <h2><span class="idx">2</span>功能需求</h2>
+      <h3>2.1 渲染机制（模板秒开 + AI 覆盖）</h3>
+      <p class="note">页面启动先按本地模板 <code>copy</code> 渲染（秒开），随后调用大模型：<code>system_prompt</code> + <code>module_prompts</code> + <code>output_format</code> + 问卷数据 → 返回 JSON → 覆盖整页文案。失败 / 超时 / <code>api.enabled=false</code> 回退模板版；每 1.5s 轮询 <code>prompts/followup-report.json</code> 热更新。</p>
+
+      <h3>2.2 报告内容</h3>
+      <div class="tw"><table>
+        <thead><tr><th>模块</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td class="k">结论头</td><td>用户头像、姓名、性别、年龄、本次体重、第 N 周</td></tr>
+          <tr><td class="k">同步通知卡（仅 renewal）</td><td>固定文案：你的问卷信息会同步给医生和护士，医生会评估并给出下一阶段方案。期间无需重复填写；如有疑问或不适，可以咨询护士</td></tr>
+          <tr><td class="k">01 减重效果</td><td>AI 生成一段总结（≤130 字）：累计减重 kg/% + 周均速度判断（正常/偏快）+ 食欲变化 + 主观感受回应；模板兜底：开场 + 数据行 + 感受安抚</td></tr>
+          <tr><td class="k">02 用药体验</td><td>程度论断 + 不适持续时间 + 每症状一句缓解建议（多症状融合叙述）；无不适给保持建议；「其他」统一「已一并交给医生确认」</td></tr>
+          <tr><td class="k">弃针提醒卡（临时）</td><td>暖橙提示卡，可手动关闭（×）。触发：主观感受 ≠「满意」；每份问卷仅显示一次。标题：想暂停用药？先和医生聊聊；正文：自行停药可能导致食欲恢复、体重反弹，影响后续减重效果。建议先与医生沟通，科学调整用药方案。</td></tr>
+          <tr><td class="k">03 生活方式</td><td>按减重阶段 + 饮食画像标签 + 年龄给个性化营养指导：蛋白质优先 / 少量多餐 / 补足微量元素 / 足量饮水 + 配图</td></tr>
+          <tr><td class="k">04 减重阶段</td><td>五阶段点选式（适应期 / 调整期 / 维持期 / 减量期 / 停药随访期），只客观介绍五阶段，不写「你目前在 X 阶段」；用户自行点选查看各阶段说明</td></tr>
+          <tr><td class="k">免责声明</td><td>本页内容基于问卷与已关联健康数据生成，为初步评估建议，不构成诊断和处方</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>2.3 客观速度口径</h3>
+      <div class="formula">周均减重（kg/周）=（第五周起始体重 − 本次体重）÷（治疗总周数 − 4）；&gt; 1.5 kg/周偏快，其余正常。缺第五周体重或无有效时长 → 不计算、不下结论。已取消月均百分比与疗效不足判定。</div>
+
+      <h3>2.4 减重阶段口径</h3>
+      <div class="formula">治疗周数 ≤ 4 适应期；≤ 12 调整期；≤ 24 维持期；≤ 48 减量期；&gt; 48 停药随访期。仅用于饮食建议，不写「你目前在 X 阶段」。</div>
+
+      <h3>2.5 已取消项与页面清单</h3>
+      <p class="empty">三档分流（加量 / 维持 / 面诊）已取消：报告不输出档位结论，下一阶段方案由医生评估后给出。底部按钮统一为【返回主页】，「咨询护士」改为同步通知卡内文字。</p>
+      <div class="tw"><table>
+        <thead><tr><th>页面</th><th>入口</th><th>核心元素</th><th>出口</th></tr></thead>
+        <tbody>
+          <tr><td class="k">随访评估报告页</td><td>续药提醒（renewal）/ 问卷提交后 / More → 评估报告列表</td><td>结论头、同步通知卡（renewal）、01–04 模块、弃针卡（临时）、免责声明、底部按钮</td><td>返回主页；空态：去填写随访问卷</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="track">
+      <h2><span class="idx">3</span>数据埋点</h2>
+      <div class="tw"><table>
+        <thead><tr><th>事件名</th><th>说明</th><th>参数</th></tr></thead>
+        <tbody>
+          <tr><td class="k"><code>report_view</code></td><td>查看评估报告</td><td>report_type(renewal/daily)、entry、is_guest</td></tr>
+          <tr><td class="k"><code>report_action</code></td><td>点击底部按钮</td><td>action(home/fill_quiz)、report_type、is_guest</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <footer>REQ-WL-PLAN-05 · 待评审 · 2026-12-01</footer>
+  </main>
+</div>
+</body>
+</html>

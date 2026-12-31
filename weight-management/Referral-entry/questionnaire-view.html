@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>问卷查看</title><style>
+*{box-sizing:border-box}body{margin:0;background:#F2F5F6;font-family:"PingFang SC",-apple-system,sans-serif;color:#333}.phone{width:100%;max-width:375px;height:100dvh;display:flex;flex-direction:column;margin:auto;background:#F2F5F6}header{display:flex;align-items:center;height:44px;flex:none;background:#fff;padding:0 12px}header h1{font-size:17px;font-weight:600;flex:1;text-align:center;margin:0}header button{width:36px;height:36px;border:0;background:none;color:#333;font-size:28px;cursor:pointer}header::after{content:"";width:36px}main{flex:1;overflow:auto;padding:15px}.meta{font-size:12px;line-height:19px;color:#666;margin:0 0 12px}.answer{padding:15px;background:#fff;border-radius:8px;margin-bottom:10px}.answer h2{font-size:14px;line-height:21px;font-weight:500;margin:0 0 8px;color:#1A1A1A}.answer p{font-size:14px;line-height:23px;color:#666;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.empty{padding:24px 18px;background:#fff;border-radius:8px;font-size:14px;line-height:24px;color:#666}@media(min-width:480px){.phone{margin:24px auto;height:calc(100dvh - 48px);border-radius:12px;overflow:hidden;box-shadow:0 0 40px #00000014}}
+</style></head><body><div class="phone"><header><button id="back" aria-label="返回报告">‹</button><h1>问卷查看</h1></header><main id="answers"></main></div><script>
+'use strict';
+var target=document.getElementById('answers'),data=null;
+try{data=JSON.parse(sessionStorage.getItem('zz:referralQuestionnaire'));}catch(e){}
+if(data&&Array.isArray(data.questions)&&data.questions.length>0){
+ var meta=document.createElement('p');meta.className='meta';meta.textContent='本次提交的问卷内容 · 仅供查看';target.appendChild(meta);
+ data.questions.forEach(function(item,i){
+  var section=document.createElement('section');section.className='answer';
+  var title=document.createElement('h2');title.textContent='Q'+(i+1)+'. '+String(item.title||'');
+  var answer=document.createElement('p');answer.textContent=String(item.answer||'未填写');
+  section.appendChild(title);section.appendChild(answer);target.appendChild(section);
+ });
+}else{
+ var empty=document.createElement('div');empty.className='empty';empty.textContent='暂无本次问卷记录。请从评估入口完成并提交问卷后查看。';target.appendChild(empty);
+}
+document.getElementById('back').onclick=function(){if(history.length>1)history.back();else location.href='../Weight-health-report/index.html';};
+</script></body></html>

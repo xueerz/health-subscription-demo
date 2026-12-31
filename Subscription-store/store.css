@@ -1,0 +1,167 @@
+:root { --brand:#009BBF; --brand-light:#EDFAFC; --bg:#F2F5F6; --text:#333; --secondary:#666; --radius:8px; }
+* { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+body { font-family:"PingFang SC",-apple-system,"Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); display:flex; justify-content:center; }
+.phone { width:100%; max-width:375px; height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden; background:var(--bg); position:relative; }
+
+/* ---------- 双屏结构：列表页 ⇄ 详情页 ---------- */
+.screen { position:absolute; inset:0; display:flex; flex-direction:column; background:var(--bg); }
+#listScreen { transform:translateX(0); transition:transform .28s ease; z-index:1; }
+#listScreen::after { content:''; position:absolute; inset:0; background:#000; opacity:0; transition:opacity .28s ease; pointer-events:none; }
+#detailScreen { transform:translateX(100%); transition:transform .28s ease; z-index:2; box-shadow:-12px 0 32px #00000014; }
+.phone.detail-open #listScreen { transform:translateX(-26%); }
+.phone.detail-open #listScreen::after { opacity:.08; }
+.phone.detail-open #detailScreen { transform:translateX(0); }
+
+.topbar { height:44px; flex-shrink:0; display:flex; align-items:center; justify-content:space-between; padding:0 6px; background:#fff; }
+.topbar h1 { font-size:17px; font-weight:600; color:#1A1A1A; }
+.back,.topbar__spacer { width:32px; height:32px; flex-shrink:0; }
+.back { display:flex; align-items:center; justify-content:center; color:var(--text); border-radius:50%; background:none; border:0; cursor:pointer; font:inherit; }
+.back svg { width:24px; height:24px; }.back:active { background:var(--brand-light); }
+.page { flex:1; min-height:0; overflow-y:auto; padding:14px 15px calc(24px + env(safe-area-inset-bottom,0px)); scrollbar-width:none; }
+.page::-webkit-scrollbar { display:none; }
+
+/* ---------- ① 重点分类：体重管理方案 ---------- */
+.feature { background:#fff; border-radius:12px; padding:14px 14px 16px; }
+.feature__head { display:flex; align-items:center; gap:9px; }
+.feature__ico { display:grid; place-items:center; width:30px; height:30px; border-radius:9px; background:var(--brand-light); color:var(--brand); flex-shrink:0; }
+.feature__ico svg { width:18px; height:18px; }
+.feature__head h2 { flex:1; min-width:0; font-size:17px; line-height:24px; font-weight:600; color:#1A1A1A; }
+.feature__all { display:flex; align-items:center; gap:2px; padding:2px 0; border:0; background:none; font:inherit; font-size:12px; line-height:17px; color:var(--brand); cursor:pointer; flex-shrink:0; }
+.feature__all svg { width:14px; height:14px; }
+.feature__sub { margin-top:8px; font-size:12px; line-height:18px; color:var(--secondary); }
+.drug-tabs { display:flex; gap:4px; margin-top:12px; padding:3px; background:#EDF3F6; border-radius:999px; }
+.drug-tab { flex:1; padding:8px 0; border:0; border-radius:999px; background:transparent; font:inherit; font-size:13px; line-height:18px; font-weight:500; color:#5B6B70; cursor:pointer; transition:background .18s ease, color .18s ease, box-shadow .18s ease; }
+.drug-tab.is-active { background:#fff; color:var(--brand); font-weight:600; box-shadow:0 2px 6px rgba(23,63,71,.10); }
+.drug-cards { margin-top:12px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.drug-card { display:flex; flex-direction:column; min-width:0; padding:10px 10px 12px; border-radius:12px; background:linear-gradient(165deg,#E9F6FC 0%,#DCEFFA 100%); border:1px solid transparent; transition:border-color .18s ease, box-shadow .18s ease; }
+.drug-card.is-focus { border-color:#A9DEED; box-shadow:0 0 0 3px rgba(0,155,191,.12); }
+.drug-card[hidden] { display:none; }
+.drug-card__pic { display:grid; place-items:center; height:118px; border-radius:9px; background:linear-gradient(180deg,#ECF3FD 0%,#FAFCFF 100%); }
+.drug-card__pic .pen { height:106px; width:auto; }
+.drug-card h3 { margin-top:8px; font-size:14px; line-height:20px; font-weight:600; color:#17323C; }
+.drug-card__tag { align-self:flex-start; margin-top:5px; padding:2px 7px; border-radius:4px; background:#DFF2E7; color:#27975C; font-size:10px; line-height:15px; }
+.drug-card > p { margin-top:5px; font-size:10px; line-height:15px; color:#63767D; }
+.drug-card__foot { margin-top:8px; display:flex; align-items:baseline; }
+.drug-card__price { display:flex; align-items:baseline; color:#17323C; font-variant-numeric:tabular-nums; }
+.drug-card__price em { font-style:normal; font-size:11px; margin-right:1px; }
+.drug-card__price b { font-size:17px; line-height:24px; font-weight:600; }
+.drug-card__price small { font-size:10px; color:#63767D; margin-left:3px; }
+.drug-card__btn { margin-top:9px; display:flex; align-items:center; justify-content:center; gap:3px; width:100%; padding:7px 0; border:0; border-radius:999px; background:var(--brand); color:#fff; font:inherit; font-size:12px; line-height:16px; cursor:pointer; }
+.drug-card__btn svg { width:12px; height:12px; }
+.drug-card__btn:active { opacity:.85; }
+
+/* 查看全部：展开全部减重方案（独立区块） */
+.all-list { margin-top:12px; }
+.pkg-label { margin:0 2px 8px; font-size:13px; font-weight:600; color:#1A1A1A; }
+.pkg-list { display:flex; flex-direction:column; gap:10px; }
+.pkg-row { display:flex; align-items:center; gap:12px; width:100%; padding:12px 12px 12px 14px; background:#fff; border:0; border-radius:var(--radius); text-align:left; font:inherit; color:inherit; cursor:pointer; }
+.pkg-row:active { background:#F0F9FB; }
+.pkg-row img { display:block; width:44px; height:44px; object-fit:contain; flex-shrink:0; }
+.pkg-row__main { flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+.pkg-row__main b { font-size:15px; line-height:21px; font-weight:600; color:#1A1A1A; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pkg-row__main small { font-size:12px; line-height:17px; color:var(--secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pkg-row__aside { display:flex; align-items:center; gap:4px; flex-shrink:0; }
+.pkg-row__price { display:flex; align-items:baseline; color:var(--brand); font-variant-numeric:tabular-nums; }
+.pkg-row__price em { font-style:normal; font-size:12px; margin-right:1px; }
+.pkg-row__price b { font-size:17px; line-height:24px; font-weight:600; }
+.pkg-row__price small { font-size:10px; color:var(--secondary); margin-left:3px; }
+.chev { width:16px; height:16px; color:#C2C9CC; flex-shrink:0; }
+
+/* ---------- ② 其他分类入口 ---------- */
+.cat-rows { display:flex; flex-direction:column; gap:10px; margin-top:12px; }
+.cat-row { display:flex; align-items:center; gap:12px; width:100%; padding:14px; background:#fff; border:0; border-radius:12px; text-align:left; font:inherit; color:inherit; cursor:pointer; }
+.cat-row:active { background:#F7FAFB; }
+.cat-row__ico { display:grid; place-items:center; width:40px; height:40px; border-radius:12px; flex-shrink:0; }
+.cat-row__ico svg { width:22px; height:22px; }
+.cat-row--nutrition .cat-row__ico { background:#E7F6EC; color:#2BA35D; }
+.cat-row--acne .cat-row__ico { background:#FDECF1; color:#E0678F; }
+.cat-row--aesthetic .cat-row__ico { background:#FDEDEA; color:#E25743; }
+.cat-row__txt { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.cat-row__txt b { font-size:15px; line-height:21px; font-weight:600; color:#1A1A1A; }
+.cat-row__txt small { font-size:12px; line-height:17px; color:var(--secondary); }
+
+/* ---------- ③ 服务保障 ---------- */
+.trust { display:flex; align-items:center; gap:8px; margin-top:12px; padding:12px; background:#fff; border-radius:12px; }
+.trust__ico { display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--brand-light); color:var(--brand); flex-shrink:0; }
+.trust__ico svg { width:15px; height:15px; }
+.trust__list { list-style:none; flex:1; min-width:0; display:flex; flex-wrap:wrap; justify-content:space-between; row-gap:6px; }
+.trust__list li { position:relative; padding:0 7px; font-size:10px; line-height:15px; color:#4A5A5F; white-space:nowrap; }
+.trust__list li + li::before { content:''; position:absolute; left:0; top:2px; width:1px; height:11px; background:#DCE4E8; }
+
+/* 分类暂未上线提示 */
+.cat-toast { position:absolute; left:50%; bottom:64px; transform:translate(-50%,8px); max-width:82%; padding:9px 16px; border-radius:20px; background:#1A1A1AE6; color:#fff; font-size:13px; line-height:18px; text-align:center; opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease; z-index:9; }
+.cat-toast.is-show { opacity:1; transform:translate(-50%,0); }
+
+/* ---------- 套餐详情 ---------- */
+.package { background:#fff; border-radius:var(--radius); padding:16px; }
+.package__top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.package__top img { display:block; width:64px; height:64px; object-fit:contain; }
+.tag { font-size:11px; line-height:20px; padding:1px 8px; border-radius:4px; background:var(--brand-light); color:var(--brand); }
+.package h2 { font-size:17px; line-height:25px; font-weight:600; color:#1A1A1A; }
+.package__desc { font-size:13px; line-height:22px; color:var(--secondary); margin-top:6px; }
+.drug-price { margin-top:14px; padding-top:12px; border-top:1px solid #EDF0F1; }
+.drug-price > span { display:block; font-size:11px; color:var(--secondary); }
+.drug-price strong { display:block; color:var(--brand); font-size:26px; line-height:36px; font-weight:600; font-variant-numeric:tabular-nums; }
+.drug-price small { font-size:15px; margin-right:2px; }
+.drug-price em { font-size:12px; color:var(--secondary); font-style:normal; font-weight:400; margin-left:5px; }
+.drug-price p { font-size:11px; line-height:19px; color:#888; }
+.dose-list { list-style:none; }.dose-list li { display:flex; justify-content:space-between; gap:8px; padding:7px 0; border-bottom:1px solid #F0F2F3; }.dose-list b { font-weight:500; color:var(--text); }.details-body p { margin-top:9px; }
+.benefits { list-style:none; margin:13px 0 14px; padding:11px 12px; background:#F6FAFB; border-radius:6px; }
+.benefits li { display:flex; gap:8px; font-size:13px; line-height:24px; }.benefits li::before { content:'✓'; color:var(--brand); }
+details { border-top:1px solid #E8E8E8; padding-top:12px; } summary { list-style:none; display:flex; justify-content:space-between; cursor:pointer; font-size:13px; line-height:22px; color:var(--brand); }
+summary::-webkit-details-marker { display:none; } summary span { transition:transform .2s; } details[open] summary span { transform:rotate(180deg); }
+.details-body { font-size:12px; line-height:22px; color:var(--secondary); padding-top:9px; }
+a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid var(--brand); outline-offset:3px; }
+@media(min-width:480px) { .phone { margin:24px 0; height:calc(100dvh - 48px); border-radius:12px; box-shadow:0 0 40px #00000014; } }
+@media(prefers-reduced-motion:reduce) { summary span, #listScreen, #listScreen::after, #detailScreen, .drug-tab, .cat-toast { transition:none; } }
+
+/* ===== 卡片平移：正面套餐信息 ⇄ 背面剂量价格（从右往左滑入） ===== */
+.drug-card { overflow:hidden; }
+.drug-card__slider { position:relative; display:grid; }
+.drug-card__face { grid-area:1/1; min-width:0; display:flex; flex-direction:column; transition:transform .45s cubic-bezier(.2,.8,.2,1); }
+.drug-card__face > p { margin-top:5px; font-size:10px; line-height:15px; color:#63767D; }
+.drug-card__face--back { transform:translateX(100%); border-radius:12px; padding:12px 12px 10px; margin:-10px -10px -12px; background:linear-gradient(165deg,#E9F6FC 0%,#DCEFFA 100%); }
+.drug-card.is-slid .drug-card__face--back { transform:translateX(0); }
+.drug-card.is-slid .drug-card__face:not(.drug-card__face--back) { transform:translateX(-38%); }
+.drug-card__face--back h3 { margin-top:0; }
+.dose-flip { list-style:none; margin-top:8px; }
+.dose-flip li { padding:5px 0; border-bottom:1px dashed rgba(23,50,60,.14); cursor:pointer; }
+.dose-flip li:last-child { border-bottom:none; }
+.dose-flip li:active { background:rgba(255,255,255,.6); border-radius:6px; }
+.dose-spec { display:block; font-size:10px; line-height:14px; color:#17323C; word-break:break-all; }
+.dose-flip__r { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:1px; }
+.dose-flip__r b { font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.dose-flip__r b em { font-style:normal; font-size:10px; font-weight:400; color:#63767D; margin-left:1px; }
+.dose-flip__r .chev { width:11px; height:11px; color:#63767D; flex:0 0 auto; }
+.drug-card__backbtn { margin-top:9px; display:flex; align-items:center; justify-content:center; gap:3px; width:100%; padding:7px 0; border:0; border-radius:999px; background:#FFF; color:var(--brand); font:inherit; font-size:12px; line-height:16px; cursor:pointer; }
+.drug-card__backbtn svg { width:12px; height:12px; }
+.drug-card__backbtn:active { opacity:.85; }
+
+
+
+/* ===== 套餐详情页（复刻小程序商品页） ===== */
+.mp-hero img { width:100%; height:auto; display:block; }
+.mp-card { background:#FFF; border-radius:14px 14px 0 0; margin-top:-14px; position:relative; padding:16px 16px 18px; }
+.mp.no-hero .mp-card { margin-top:0; border-radius:12px; }
+.mp-price-row { display:flex; justify-content:space-between; align-items:center; }
+.mp-price { color:#FA5151; font-variant-numeric:tabular-nums; }
+.mp-price em { font-style:normal; font-size:13px; margin-right:2px; }
+.mp-price b { font-size:24px; font-weight:600; }
+.mp-price small { font-size:12px; margin-left:2px; }
+.mp-sales { font-size:11px; color:#999; }
+.mp-title { margin-top:10px; font-size:17px; font-weight:600; color:#1A1A1A; line-height:24px; }
+.mp-sub { margin-top:6px; font-size:12px; color:#999; }
+.mp-rows { margin-top:16px; border-top:1px solid #F0F0F0; }
+.mp-row { display:flex; width:100%; align-items:center; justify-content:space-between; gap:8px; padding:14px 2px; border:0; border-bottom:1px solid #F0F0F0; background:#FFF; font:inherit; font-size:14px; color:#1A1A1A; cursor:pointer; text-align:left; }
+.mp-row__v { color:#999; display:inline-flex; align-items:center; gap:4px; }
+.mp-row svg.chev { width:14px; height:14px; color:#C8C8C8; }
+.mp-detail { margin-top:14px; background:#FFF; border-radius:12px; padding:16px; }
+.mp-cap { font-size:14px; font-weight:600; color:#1A1A1A; }
+.mp-detail .dose-list { margin-top:10px; }
+.mp-note { margin-top:10px; font-size:11px; color:#999; line-height:17px; }
+.mp-nurse { position:absolute; right:14px; bottom:96px; width:44px; height:44px; border-radius:50%; border:0; background:var(--brand); color:#FFF; font:inherit; font-size:11px; cursor:pointer; box-shadow:0 4px 12px rgba(0,155,191,.3); z-index:3; }
+.mp-paybar { position:absolute; left:0; right:0; bottom:0; z-index:3; display:flex; gap:10px; align-items:center; padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px)); background:#FFF; border-top:1px solid #F0F0F0; }
+.mp-faq { display:flex; flex-direction:column; align-items:center; gap:2px; width:56px; border:0; background:none; font:inherit; font-size:10px; color:#666; cursor:pointer; }
+.mp-faq__ico { width:20px; height:20px; border-radius:50%; border:1px solid #999; color:#666; font-size:12px; line-height:18px; text-align:center; }
+.mp-buy { flex:1; height:42px; border:0; border-radius:999px; background:var(--brand); color:#FFF; font:inherit; font-size:15px; font-weight:600; cursor:pointer; }
+.mp-buy:active { opacity:.85; }

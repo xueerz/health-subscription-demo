@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>订阅商城 · 卓正医疗</title>
+  <link rel="icon" href="../branding-pic/icon.png" />
+  <link rel="stylesheet" href="store.css?v=10" />
+</head>
+<body>
+  <div class="phone">
+    <!-- 商城列表页 -->
+    <div class="screen" id="listScreen">
+      <header class="topbar">
+        <a id="homeLink" class="back" href="../online-service.html" aria-label="返回主页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg></a>
+        <h1>订阅商城</h1>
+        <span class="topbar__spacer" aria-hidden="true"></span>
+      </header>
+      <main class="page">
+        <!-- ① 重点分类：体重管理方案 -->
+        <section class="feature" aria-label="体重管理方案">
+          <div class="feature__head">
+            <span class="feature__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="13" rx="3"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5"/><path d="M9.5 14.5h5M12 12v5"/></svg>
+            </span>
+            <h2>体重管理方案</h2>
+            <button class="feature__all" id="allToggle" type="button" aria-expanded="false" aria-controls="allList">查看全部<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></button>
+          </div>
+          <p class="feature__sub">替尔泊肽 / 司美格鲁肽，多种剂量与疗程选择</p>
+          <div class="drug-tabs" aria-label="药品成分">
+            <button class="drug-tab is-active" type="button" aria-pressed="true" data-drug="tirzepatide">替尔泊肽</button>
+            <button class="drug-tab" type="button" aria-pressed="false" data-drug="semaglutide">司美格鲁肽</button>
+          </div>
+          <div class="drug-cards">
+            <article class="drug-card is-focus" data-drug="tirzepatide">
+              <div class="drug-card__slider">
+                <div class="drug-card__face">
+                  <div class="drug-card__pic">
+                    <img class="pen" src="pen-tirzepatide.png" width="63" height="106" alt="替尔泊肽注射笔" />
+                  </div>
+                  <h3>替尔泊肽<br />体重管理套餐</h3>
+                  <span class="drug-card__tag">药物治疗方案</span>
+                  <p>多种剂量 · 专业评估 · 随访管理</p>
+                  <div class="drug-card__foot">
+                    <span class="drug-card__price"><em>¥</em><b>725</b><small>起/4周</small></span>
+                  </div>
+                  <button class="drug-card__btn" type="button">查看详情<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></button>
+                </div>
+                <div class="drug-card__face drug-card__face--back">
+                  <h3>替尔泊肽 · 剂量价格</h3>
+                  <ul class="dose-flip">
+                    <li data-target="pkg-mufengda" data-spec="10mg/2.4mL" data-price="580"><span class="dose-spec">10mg/2.4mL</span><span class="dose-flip__r"><b>¥580<em>/支</em></b><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span></li>
+                    <li data-target="pkg-mufengda" data-spec="20mg/2.4mL" data-price="880"><span class="dose-spec">20mg/2.4mL</span><span class="dose-flip__r"><b>¥880<em>/支</em></b><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span></li>
+                    <li data-target="pkg-mufengda" data-spec="30mg/2.4mL" data-price="1200"><span class="dose-spec">30mg/2.4mL</span><span class="dose-flip__r"><b>¥1,200<em>/支</em></b><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span></li>
+                    <li data-target="pkg-mufengda" data-spec="40mg/2.4mL" data-price="1500"><span class="dose-spec">40mg/2.4mL</span><span class="dose-flip__r"><b>¥1,500<em>/支</em></b><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span></li>
+                  </ul>
+                  <button class="drug-card__backbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>返回</button>
+                </div>
+              </div>
+            </article>
+            <article class="drug-card" data-drug="semaglutide">
+              <div class="drug-card__slider">
+                <div class="drug-card__face">
+                  <div class="drug-card__pic">
+                    <img class="pen" src="pen-semaglutide.png" width="62" height="106" alt="司美格鲁肽注射笔" />
+                  </div>
+                  <h3>司美格鲁肽<br />体重管理套餐</h3>
+                  <span class="drug-card__tag">药物治疗方案</span>
+                  <p>多种剂量 · 专业评估 · 随访管理</p>
+                  <div class="drug-card__foot">
+                    <span class="drug-card__price"><em>¥</em><b>300</b><small>起/4周</small></span>
+                  </div>
+                  <button class="drug-card__btn" type="button">查看详情<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></button>
+                </div>
+                <div class="drug-card__face drug-card__face--back">
+                  <h3>司美格鲁肽 · 剂量价格</h3>
+                  <ul class="dose-flip">
+                    <li data-target="pkg-novo" data-spec="0.68mg/mL*1.5mL" data-price="240"><span class="dose-spec">0.68mg/mL*1.5mL</span><span class="dose-flip__r"><b>¥240<em>/支</em></b><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span></li>
+                    <li data-target="pkg-novo" data-spec="1.34mg/mL*1.5mL" data-price="390"><span class="dose-spec">1.34mg/mL*1.5mL</span><span class="dose-flip__r"><b>¥390<em>/支</em></b><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span></li>
+                    <li data-target="pkg-novo" data-spec="1.34mg/mL*3mL" data-price="660"><span class="dose-spec">1.34mg/mL*3mL</span><span class="dose-flip__r"><b>¥660<em>/支</em></b><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span></li>
+                    <li data-target="pkg-novo" data-spec="2.27mg/mL*3mL" data-price="990"><span class="dose-spec">2.27mg/mL*3mL</span><span class="dose-flip__r"><b>¥990<em>/支</em></b><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span></li>
+                    <li data-target="pkg-novo" data-spec="3.2mg/mL*3mL" data-price="1290"><span class="dose-spec">3.2mg/mL*3mL</span><span class="dose-flip__r"><b>¥1,290<em>/支</em></b><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span></li>
+                  </ul>
+                  <button class="drug-card__backbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>返回</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+        </section>
+
+        <!-- ② 其他分类入口 -->
+        <section class="cat-rows" aria-label="更多分类">
+          <button class="cat-row cat-row--nutrition" type="button" data-cat="营养健康">
+            <span class="cat-row__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7C9 4 4 5 4 11c0 5 3.5 9 8 9s8-4 8-9c0-6-5-7-8-4Z"/><path d="M12 7c0-2.5 1.5-4 4-4"/></svg>
+            </span>
+            <span class="cat-row__txt"><b>营养健康</b><small>营养补充 · 健康管理</small></span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          </button>
+          <button class="cat-row cat-row--acne" type="button" data-cat="痤疮管理">
+            <span class="cat-row__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.3 10.2h.01M14.7 10.2h.01"/><path d="M9.4 14.2c.7.8 1.6 1.2 2.6 1.2s1.9-.4 2.6-1.2"/></svg>
+            </span>
+            <span class="cat-row__txt"><b>痤疮管理</b><small>科学治疗 · 专业护理</small></span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          </button>
+          <button class="cat-row cat-row--aesthetic" type="button" data-cat="医美服务">
+            <span class="cat-row__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l4 5-9 11L3 9l4-5Z"/><path d="M3 9h18"/><path d="m12 20-3.5-11L12 4l3.5 5L12 20Z"/></svg>
+            </span>
+            <span class="cat-row__txt"><b>医美服务</b><small>皮肤改善 · 医学美容</small></span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          </button>
+        </section>
+
+        <!-- ③ 服务保障 -->
+        <section class="trust" aria-label="服务保障">
+          <span class="trust__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-3 8.5-7 10-4-1.5-7-5.6-7-10V6l7-3Z"/><path d="m9 11.5 2 2 4-4"/></svg>
+          </span>
+          <ul class="trust__list">
+            <li>专业医生评估</li>
+            <li>个性化方案</li>
+            <li>持续随访管理</li>
+            <li>医疗服务支持</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+    <!-- 套餐详情页（复刻小程序商品页，头图为原图） -->
+    <div class="screen screen--detail" id="detailScreen" inert>
+      <header class="topbar">
+        <button id="detailBack" class="back" type="button" aria-label="返回商城列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg></button>
+        <h1>套餐详情</h1>
+        <span class="topbar__spacer" aria-hidden="true"></span>
+      </header>
+      <div class="page" id="detailBody">
+        <article class="package mp" id="pkg-novo" hidden>
+          <div class="mp-hero"><img src="hero-novo.png" alt="司美格鲁肽（诺和盈）减重订阅服务"></div>
+          <div class="mp-card"><div class="mp-price-row"><span class="mp-price"><em>¥</em><b>240</b><small>起</small></span><span class="mp-sales">销量: 60</span></div><h2 class="mp-title">【诺和盈】司美格鲁肽_减重订阅服务包</h2><p class="mp-sub">支付后添加客服，专人为您建订阅群→续订寄药</p></div><div class="mp-rows"><button class="mp-row" type="button" data-toast="选择不同剂量请返回商城，在卡片背面点选"><span>商品规格</span><span class="mp-row__v">0.68mg/mL*1.5mL 起 <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span></button><button class="mp-row" type="button" data-toast="评价1"><span>评价1</span><span class="mp-row__v">查看评价 <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span></button></div>
+          <div class="mp-detail">
+            <p class="mp-cap">商品详情</p>
+            <ul class="dose-list">
+              <li><span>0.68mg/mL*1.5mL</span><b>¥240/支</b></li>
+              <li><span>1.34mg/mL*1.5mL</span><b>¥390/支</b></li>
+              <li><span>1.34mg/mL*3mL</span><b>¥660/支</b></li>
+              <li><span>2.27mg/mL*3mL</span><b>¥990/支</b></li>
+              <li><span>3.2mg/mL*3mL</span><b>¥1,290/支</b></li>
+            </ul>
+            <p class="mp-note">支付后由专属客服为您建订阅群，医生评估开具处方，按周期续订寄药；具体剂量以医生方案为准。</p>
+          </div>
+        </article>
+        <article class="package mp" id="pkg-mufengda" hidden>
+          <div class="mp-hero"><img src="hero-mufengda.png" alt="替尔泊肽（穆峰达）减重订阅服务"></div>
+          <div class="mp-card"><div class="mp-price-row"><span class="mp-price"><em>¥</em><b>580</b><small>起</small></span><span class="mp-sales">销量: 320</span></div><h2 class="mp-title">【穆峰达】替尔泊肽_减重订阅服务包</h2><p class="mp-sub">支付后添加客服，专人为您建订阅群→续订寄药</p></div><div class="mp-rows"><button class="mp-row" type="button" data-toast="选择不同剂量请返回商城，在卡片背面点选"><span>商品规格</span><span class="mp-row__v">10mg/2.4mL 起 <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span></button><button class="mp-row" type="button" data-toast="评价0"><span>评价0</span><span class="mp-row__v">查看评价 <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span></button></div>
+          <div class="mp-detail">
+            <p class="mp-cap">商品详情</p>
+            <ul class="dose-list">
+              <li><span>10mg/2.4mL</span><b>¥580/支</b></li>
+              <li><span>20mg/2.4mL</span><b>¥880/支</b></li>
+              <li><span>30mg/2.4mL</span><b>¥1,200/支</b></li>
+              <li><span>40mg/2.4mL</span><b>¥1,500/支</b></li>
+            </ul>
+            <p class="mp-note">支付后由专属客服为您建订阅群，医生评估开具处方，按周期续订寄药；具体剂量以医生方案为准。</p>
+          </div>
+        </article>
+        <article class="package mp no-hero" id="pkg-xinremei" hidden>
+          <div class="mp-card"><div class="mp-price-row"><span class="mp-price"><em>¥</em><b>760</b><small>起</small></span><span class="mp-sales">销量: —</span></div><h2 class="mp-title">【信尔美】玛仕度肽_减重订阅服务包</h2><p class="mp-sub">支付后添加客服，专人为您建订阅群→续订寄药</p></div><div class="mp-rows"><button class="mp-row" type="button" data-toast="选择不同剂量请返回商城，在卡片背面点选"><span>商品规格</span><span class="mp-row__v">2 mg 起 <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span></button><button class="mp-row" type="button" data-toast="评价0"><span>评价0</span><span class="mp-row__v">查看评价 <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span></button></div>
+          <div class="mp-detail">
+            <p class="mp-cap">商品详情</p>
+            <ul class="dose-list">
+              <li><span>2 mg / 次</span><b>¥760 / 4周</b></li>
+              <li><span>4 mg / 次</span><b>¥1,340 / 4周</b></li>
+              <li><span>6 mg / 次</span><b>¥1,830 / 4周</b></li>
+            </ul>
+            <p class="mp-note">每盒 2 支，4 周需 2 盒。支付后由专属客服为您建订阅群，按周期续订寄药。</p>
+          </div>
+        </article>
+        <article class="package mp no-hero" id="pkg-xianweiying" hidden>
+          <div class="mp-card"><div class="mp-price-row"><span class="mp-price"><em>¥</em><b>612</b><small>起</small></span><span class="mp-sales">销量: —</span></div><h2 class="mp-title">【先维盈】埃诺格鲁肽_减重订阅服务包</h2><p class="mp-sub">支付后添加客服，专人为您建订阅群→续订寄药</p></div><div class="mp-rows"><button class="mp-row" type="button" data-toast="选择不同剂量请返回商城，在卡片背面点选"><span>商品规格</span><span class="mp-row__v">0.3 mg 起 <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span></button><button class="mp-row" type="button" data-toast="评价0"><span>评价0</span><span class="mp-row__v">查看评价 <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span></button></div>
+          <div class="mp-detail">
+            <p class="mp-cap">商品详情</p>
+            <ul class="dose-list">
+              <li><span>0.3 mg / 次</span><b>¥612 / 4周*</b></li>
+              <li><span>0.6 mg / 次</span><b>¥612 / 4周*</b></li>
+              <li><span>1.2 mg / 次</span><b>¥1,225 / 4周*</b></li>
+              <li><span>2.4 mg / 次</span><b>¥2,450 / 4周*</b></li>
+            </ul>
+            <p class="mp-note">*按每 4 周整支购药、余药不抵扣后续预算估算。2.4 mg/支为 ¥612，4.8 mg/支为 ¥1,225；1.8 mg 实际购药额需药房核算。</p>
+          </div>
+        </article>
+      </div>
+      <button class="mp-nurse" type="button" data-toast="可添加专属健康护士咨询" aria-label="护士咨询">护士</button>
+      <footer class="mp-paybar">
+        <button class="mp-faq" type="button" data-toast="常见问题整理中，可直接咨询护士"><span class="mp-faq__ico">?</span>常见问题</button>
+        <button class="mp-buy" type="button" data-toast="演示环境 · 未接入实际购买流程">立即购买</button>
+      </footer>
+    </div>
+
+  </div>
+  <script src="store.js?v=8"></script>
+</body>
+</html>

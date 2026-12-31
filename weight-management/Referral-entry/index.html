@@ -1,0 +1,391 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>体重管理评估</title><style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f5;color:#263744;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer}[hidden]{display:none!important}.phone{position:relative;max-width:430px;min-height:100dvh;margin:auto;background:linear-gradient(160deg,#effbfc,#f6f9fd 65%,#eaf5f8);display:flex;flex-direction:column}.header{padding:23px 24px;font-size:14px;color:#498391;letter-spacing:2px}.content{padding:28px 28px 0;flex:1}.eyebrow{font-size:11px;letter-spacing:2px;color:#7e9da7}h1{font-size:33px;line-height:1.45;font-weight:600;letter-spacing:1px;margin:16px 0}p{line-height:1.8}.intro{font-size:14px;color:#728995;margin:0}.cover-image{display:block;width:100%;height:265px;object-fit:contain;margin:20px auto}.caption{text-align:center;font-size:11px;color:#9baeb4}.footer{padding:20px 28px calc(28px + env(safe-area-inset-bottom));text-align:center}.start{width:100%;height:50px;border:0;border-radius:10px;background:#009bbf;color:white;font-size:17px;font-weight:600}.status{font-size:12px;min-height:20px;color:#78919a;margin:12px 0 0}.modal{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.48)}.panel{width:100%;max-width:430px;background:#fff;border-radius:16px 16px 0 0;padding:32px 24px calc(34px + env(safe-area-inset-bottom));animation:up .2s ease-out;max-height:90dvh;overflow:auto}.panel h2{font-size:18px;margin:5px 0 20px;font-weight:600}.panel p{font-size:14px;line-height:1.8;color:#8b8b8b;margin:0}.link{color:#587191;text-decoration:none;border:0;background:none;padding:0;font-size:inherit}.actions{display:flex;gap:16px;margin:48px 35px 12px}.actions button{flex:1;height:46px;border:0;border-radius:8px;font-size:16px;font-weight:600}.decline{background:#f3f3f3;color:#222}.agree{background:#07bf62;color:white}.brand{font-size:14px;font-weight:600;margin:0 0 23px;display:flex;align-items:center;gap:8px}.brand i{font-style:normal;color:#009bbf}.login-panel{background:#f7f7f7}.login-panel h2{margin-bottom:8px}.login-options{margin-top:26px;display:grid;gap:12px}.login-options button{border:0;border-radius:9px;background:#fff;min-height:68px;font-size:18px;color:#222}.login-options small{display:block;color:#aaa;font-size:11px;margin-top:6px}.other-number{display:block;margin:42px auto 14px;border:0;background:none;font-size:14px;color:#587191}.demo{text-align:center!important;font-size:11px!important;color:#aaa!important;margin-top:22px!important}input{width:100%;height:48px;border:1px solid #ddd;background:#fff;border-radius:8px;padding:0 12px;margin:20px 0 0}.notice{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#253946;color:white;border-radius:8px;padding:10px 16px;font-size:13px;z-index:40;max-width:90%;white-space:nowrap}@keyframes up{from{transform:translateY(25px);opacity:.5}to{transform:translateY(0);opacity:1}}
+
+/* 与原首诊问卷的 375px 手机壳保持一致。 */
+body{display:flex;justify-content:center;min-height:100vh}
+.phone{width:100%;max-width:375px;height:100vh;height:100dvh;min-height:0;margin:0;overflow:hidden}
+.content{min-height:0;overflow:auto;padding-top:18px}
+.cover-image{height:clamp(120px,29vh,230px);margin:14px auto}
+.header{padding:18px 24px}.footer{flex-shrink:0;padding-top:14px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.modal{inset:auto;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:375px;height:100vh;height:100dvh;overflow:hidden}
+.panel{max-width:375px;max-height:90%;padding:26px 22px calc(28px + env(safe-area-inset-bottom))}
+@media(min-width:480px){.phone{margin:24px 0;height:calc(100vh - 48px);height:calc(100dvh - 48px);border-radius:12px;box-shadow:0 0 40px rgba(0,0,0,.08)}.modal{top:24px;height:calc(100vh - 48px);height:calc(100dvh - 48px);border-radius:12px}}
+.header{display:flex;align-items:center;gap:16px;letter-spacing:1px}.exit-link{flex-shrink:0;color:#607d88;text-decoration:none;font-size:13px;letter-spacing:0;padding:6px 0}.exit-link:hover{color:#009bbf}.exit-link:focus-visible{outline:2px solid #009bbf;outline-offset:4px;border-radius:3px}
+/* 快捷登录弹层：半透明磨砂材质预览 */
+#login{background:rgba(30,54,65,.18)}
+#login .login-panel{background:rgba(248,252,253,.70);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);border:1px solid rgba(255,255,255,.65);border-bottom:0;box-shadow:0 -8px 40px rgba(42,78,92,.12),inset 0 1px 0 rgba(255,255,255,.75)}
+#login .login-panel p{color:#697c85}
+#login .login-options button{background:rgba(255,255,255,.63);border:1px solid rgba(255,255,255,.72);box-shadow:0 2px 8px rgba(46,81,95,.03)}
+#login .login-options small{color:#84949b}
+#login .other-number{color:#436d86}
+
+/* 双版本共享磨砂弹层 */
+#privacy,#privacyInfo{background:rgba(30,54,65,.18)}
+#privacy .panel,#privacyInfo .panel{background:rgba(248,252,253,.70);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);border:1px solid rgba(255,255,255,.65);border-bottom:0;box-shadow:0 -8px 40px rgba(42,78,92,.12),inset 0 1px 0 rgba(255,255,255,.75)}
+#privacy .panel p,#privacyInfo .panel p{color:#697c85}
+#privacy .decline{background:rgba(255,255,255,.60);border:1px solid rgba(255,255,255,.7)}
+.header{gap:10px;padding-left:18px;padding-right:18px}.header-brand{font-size:11px;letter-spacing:0;flex:1;white-space:nowrap}
+.style-switch{display:flex;flex-shrink:0;padding:3px;border-radius:18px;background:rgba(255,255,255,.6);border:1px solid rgba(123,160,173,.18)}
+.style-switch button{border:0;border-radius:14px;background:transparent;color:#82979f;font-size:10px;padding:5px 8px;line-height:1.2;white-space:nowrap}
+.style-switch button[aria-pressed="true"]{background:#fff;color:#365c6a;box-shadow:0 1px 5px rgba(30,70,85,.1)}
+body[data-style="premium"] .phone{background:linear-gradient(150deg,#eff5f4,#f8f8f3 60%,#e2edeb)}
+body[data-style="premium"] h1{font-family:"Songti SC","STSong",serif;font-weight:500;letter-spacing:2px;color:#284d4c}
+body[data-style="premium"] .eyebrow{color:#83988a;letter-spacing:3px}
+body[data-style="premium"] .start{background:#315c59;border-radius:6px;font-weight:500;letter-spacing:2px}
+body[data-style="premium"] .agree{background:#315c59}
+body[data-style="premium"] .cover-image{filter:saturate(.65)}
+body[data-style="fun"] .phone{background:radial-gradient(circle at 95% 15%,#fff0b2,transparent 40%),linear-gradient(145deg,#f4efff,#fff3ed 70%,#e5f8ee)}
+body[data-style="fun"] h1{color:#6250a6;font-weight:800;letter-spacing:0}
+body[data-style="fun"] .eyebrow{color:#ad7dca;letter-spacing:1px}
+body[data-style="fun"] .intro{color:#92819e}
+body[data-style="fun"] .start{background:#8763ce;border-radius:28px;box-shadow:0 5px 0 #d9c9f4}
+body[data-style="fun"] .agree{background:#8763ce;border-radius:20px}
+body[data-style="fun"] .cover-image{transform:rotate(-3deg);filter:saturate(1.15)}
+body[data-style="fun"] .style-switch button[aria-pressed="true"]{color:#8054b0;background:#fff4bf}
+body[data-style="fun"] #privacy .panel,body[data-style="fun"] #login .panel,body[data-style="fun"] #privacyInfo .panel{background:rgba(255,246,255,.66);border-radius:24px 24px 0 0}
+
+/* 新上传的竖版封面图：保持原图色彩与人物比例。 */
+body[data-style] .phone{isolation:isolate;background:#e6c6ac}
+.cover-image,body[data-style="premium"] .cover-image,body[data-style="fun"] .cover-image{position:absolute;inset:0;z-index:-2;width:100%;height:100%;margin:0;object-fit:cover;object-position:center;transform:none;filter:none;pointer-events:none}
+.phone::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,249,240,.6),rgba(255,249,240,.12) 40%,transparent 65%,rgba(255,249,240,.65));pointer-events:none}
+.header{background:rgba(255,250,242,.18)}
+.content{overflow:hidden}.intro{color:#675c52}.eyebrow{color:#806a57!important}
+body[data-style="premium"] h1{color:#4e473f}body[data-style="fun"] h1{color:#765131}
+.status{color:#685b50;text-shadow:0 1px 4px rgba(255,255,255,.8)}
+body[data-style="fun"] .start{background:#b67442;box-shadow:0 5px 0 rgba(241,211,174,.8)}
+
+/* 封面信息层级与底部开始区域 */
+.header{justify-content:space-between}.content{padding-top:32px}
+body[data-style] h1{font-size:27px;line-height:1.5;margin:0;color:#4f453c;letter-spacing:1px;font-weight:600}
+.cover-subtitle{font-size:20px;line-height:1.5;margin:7px 0 20px;color:#78614c;letter-spacing:2px}
+.intro{font-size:13px;line-height:1.9;color:#766452}.duration{display:inline-block;margin-top:9px;font-size:11px;color:#8b7867;letter-spacing:.3px}
+.footer{padding:20px 24px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(255,248,238,.78),rgba(255,248,238,.35) 78%,transparent)}
+.agreement{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 3px;margin:0 0 13px;font-size:10px;line-height:1.7;color:#8a796b}
+.agreement button{padding:0;border:0;background:none;font-size:10px;color:#765d47;text-decoration:underline;text-underline-offset:3px}.agreement-todo{border:1px solid rgba(133,107,81,.2);border-radius:4px;padding:0 3px;font-size:9px;color:#a38c77}
+body[data-style] .cover-start{position:relative;display:flex;align-items:center;justify-content:center;gap:20px;height:52px;border:1px solid rgba(255,255,255,.45);border-radius:16px;background:linear-gradient(135deg,#40655d,#2b4f49);color:#fffaf0;font-size:16px;font-weight:500;letter-spacing:2px;box-shadow:0 6px 18px rgba(59,75,59,.2),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .15s,box-shadow .15s}
+.start-arrow{display:grid;place-items:center;position:absolute;right:16px;width:27px;height:27px;border-radius:50%;background:rgba(255,255,255,.12);font-size:18px;letter-spacing:0;font-weight:400}
+body[data-style="fun"] .cover-start{background:linear-gradient(135deg,#c9945d,#a86b3e);border-radius:28px;box-shadow:0 5px 16px rgba(141,88,45,.22),inset 0 1px 0 rgba(255,255,255,.3)}
+body[data-style] .cover-start:active{transform:translateY(2px);box-shadow:0 2px 7px rgba(59,75,59,.15)}
+.cover-start:focus-visible,.agreement button:focus-visible{outline:2px solid #765d47;outline-offset:4px}
+.status{font-size:11px;min-height:0;margin:9px 0 0;line-height:1.5}.status:empty{display:none}
+
+.agreement .agreement-check{appearance:none;-webkit-appearance:none;display:inline-grid;place-content:center;flex:0 0 14px;width:14px;height:14px;min-height:0;margin:0 4px 0 0;padding:0;border:1px solid #a18d79;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer}
+.agreement-check:checked{background:#40655d;border-color:#40655d}.agreement-check:checked::after{content:"";width:6px;height:3px;border-left:1.5px solid white;border-bottom:1.5px solid white;transform:translateY(-1px) rotate(-45deg)}
+.agreement-check:focus-visible{outline:2px solid #765d47;outline-offset:3px}
+
+/* 上移开始答题及协议区域 */
+.footer{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+
+/* DistinctUI 3.0：750px规范按375px页面换算；保留用户指定的磨砂材质。 */
+:root{--brand:#009BBF;--brand-active:#007C99;--brand-light:#EDFAFC;--title:#1A1A1A;--text:#333333;--secondary:#666666;--muted:#999999;--stroke:#E1E1E1}
+body{background:#F2F5F6;font-family:"PingFang SC",-apple-system,"Microsoft YaHei",sans-serif;color:var(--text)}
+button,input{font-family:inherit}
+.header{padding:15px 20px;min-height:56px}.exit-link{color:var(--secondary);font-size:12px;font-weight:400}
+.style-switch{padding:3px;border:1px solid rgba(255,255,255,.65);background:rgba(255,255,255,.65);backdrop-filter:blur(12px);border-radius:6px}
+.style-switch button{padding:6px 9px;border-radius:4px;font-size:11px;font-weight:500;color:var(--secondary)}
+body[data-style] .style-switch button[aria-pressed="true"]{background:var(--brand-light);color:var(--brand);box-shadow:none}
+.content{padding:30px 25px 0}
+body[data-style] h1{font-family:inherit;font-size:26px;font-weight:600;line-height:1.4;letter-spacing:0;color:var(--title)}
+.cover-subtitle{margin:10px 0 20px;font-size:18px;font-weight:500;line-height:25px;letter-spacing:1px;color:#006F8A}
+.intro,body[data-style="fun"] .intro{font-size:14px;font-weight:400;line-height:23px;color:var(--secondary)}
+.duration{margin-top:12px;font-size:12px;line-height:18px;color:var(--secondary)}
+.phone::before{background:linear-gradient(180deg,rgba(255,255,255,.76),rgba(255,255,255,.30) 29%,transparent 48%,transparent 70%,rgba(255,255,255,.63))}
+.footer{padding:20px 20px calc(64px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(255,255,255,.80),rgba(255,255,255,.3) 75%,transparent)}
+.agreement{font-size:11px;line-height:17px;color:var(--secondary);margin-bottom:15px;gap:3px}
+.agreement button{font-size:11px;color:var(--brand);text-decoration:none}.agreement button:hover{text-decoration:underline}
+.agreement-todo{color:var(--muted);border-color:var(--stroke);font-size:9px;border-radius:2px}
+.agreement .agreement-check{border-color:var(--muted);background:rgba(255,255,255,.7)}
+.agreement .agreement-check:checked{background:var(--brand);border-color:var(--brand)}
+body[data-style] .cover-start,.start{height:40px;border:0;border-radius:6px;background:var(--brand);color:#fff;font-size:16px;font-weight:600;line-height:24px;letter-spacing:0;box-shadow:none}
+body[data-style] .cover-start:active,.start:active{background:var(--brand-active);transform:none;box-shadow:none}
+.start-arrow{right:15px;width:20px;height:20px;border-radius:0;background:transparent;font-size:20px}
+.status{color:var(--secondary);font-size:11px;line-height:17px;text-shadow:none}
+body[data-style="fun"] .cover-subtitle{color:#006F8A}
+body[data-style="fun"] .duration{background:rgba(255,238,111,.55);padding:3px 9px;border-radius:4px;color:#595757}
+body[data-style="fun"] .start-arrow{background:rgba(255,255,255,.15);border-radius:50%;width:24px;height:24px}
+#privacy,#privacyInfo,#login{background:rgba(26,26,26,.22)}
+#privacy .panel,#privacyInfo .panel,#login .panel,body[data-style="fun"] #privacy .panel,body[data-style="fun"] #login .panel,body[data-style="fun"] #privacyInfo .panel{border-radius:12px 12px 0 0;background:rgba(255,255,255,.76);backdrop-filter:blur(24px) saturate(125%);-webkit-backdrop-filter:blur(24px) saturate(125%);padding:25px 20px calc(25px + env(safe-area-inset-bottom));border:1px solid rgba(255,255,255,.65);box-shadow:0 -4px 24px rgba(0,0,0,.06)}
+.panel h2{font-size:17px;line-height:24px;font-weight:600;color:var(--title);margin-bottom:15px}
+#privacy .panel p,#privacyInfo .panel p,#login .login-panel p{font-size:14px;line-height:22px;color:var(--secondary)}
+.link,#login .other-number{color:var(--brand)}.brand{font-size:14px;color:var(--text)}.brand i{color:var(--brand)}
+.actions{margin:30px 0 0;gap:10px}.actions button,body[data-style="fun"] .agree{height:40px;border-radius:6px;font-size:16px;font-weight:600}
+body[data-style] .agree{background:var(--brand);color:#fff}#privacy .decline{border:1px solid #DCDCDC;background:rgba(255,255,255,.6);color:var(--text)}
+#login .login-options button{border-radius:8px;color:var(--text);font-size:16px}.login-options{gap:10px;margin-top:25px}.other-number{margin-top:30px}
+.cover-start:focus-visible,.agreement button:focus-visible,.agreement-check:focus-visible,.exit-link:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+
+.cover-subtitle{font-size:18px;line-height:27px;margin:12px 0 20px;letter-spacing:0;font-weight:500}
+.intro{max-width:290px;line-height:24px}
+.journey{margin:18px 0 0;font-size:13px;line-height:20px;font-weight:500;color:#006F8A;letter-spacing:.5px}
+
+.company-logo{display:block;width:104px;height:auto;object-fit:contain}.login-panel .brand{margin-bottom:20px}
+
+.cover-switch{display:flex;gap:2px;padding:3px;border:1px solid rgba(255,255,255,.65);border-radius:6px;background:rgba(255,255,255,.65);backdrop-filter:blur(12px)}.cover-switch button{padding:6px 8px;border:0;border-radius:4px;background:transparent;font-family:inherit;font-size:11px;font-weight:500;color:#666;line-height:16px;white-space:nowrap}.cover-switch button[aria-pressed="true"]{color:#009BBF;background:#EDFAFC}.cover-switch button:disabled{opacity:.4;cursor:default}.cover-switch button:focus-visible{outline:2px solid #009BBF;outline-offset:1px}
+
+/* 射箭医生：利用上方留白，文案集中于人物与弓箭上方。 */
+body[data-cover="archer"] .content{padding:8px 25px 0}
+body[data-cover="archer"] h1{font-size:25px;line-height:35px;color:#1A1A1A}
+body[data-cover="archer"] .cover-subtitle{font-size:17px;line-height:25px;margin:7px 0 12px;color:#006F8A;letter-spacing:0}
+body[data-cover="archer"] .intro{font-size:13px;line-height:21px;max-width:300px;color:#666}
+body[data-cover="archer"] .journey{font-size:12px;line-height:18px;margin:10px 0 0;color:#009BBF;letter-spacing:0}
+body[data-cover="archer"] .cover-image{object-position:center center}
+body[data-cover="archer"] .phone::before{background:linear-gradient(180deg,rgba(255,255,255,.24),transparent 34%,transparent 75%,rgba(255,255,255,.65))}
+
+/* 卷尺：将文字落在插画下方的中部留白。 */
+.cover-switch button{padding-left:6px;padding-right:6px;font-size:10px}
+body[data-cover="tape"] .content{padding:0 28px;display:flex;flex-direction:column;justify-content:center;padding-top:80px;overflow:visible}
+body[data-cover="tape"] h1{font-size:25px;line-height:35px;color:#1A1A1A}
+body[data-cover="tape"] .cover-subtitle{font-size:17px;line-height:26px;margin:10px 0 18px;color:#006F8A;letter-spacing:0}
+body[data-cover="tape"] .intro{font-size:14px;line-height:24px;max-width:290px}
+body[data-cover="tape"] .journey{margin-top:20px;font-size:13px;line-height:20px;color:#009BBF}
+body[data-cover="tape"] .phone::before{background:none}
+body[data-cover="tape"] .footer{background:none}
+body[data-cover="tape"] .cover-image{object-position:center top}
+@media(max-height:650px){body[data-cover="tape"] .content{padding-top:60px}body[data-cover="tape"] .cover-subtitle{margin-bottom:10px}body[data-cover="tape"] .journey{margin-top:10px}}
+
+/* 五个方案可横向浏览；卷尺医生的文字位于人物左侧留白。 */
+.cover-switch{max-width:calc(100% - 60px);overflow-x:auto;scrollbar-width:none;flex-shrink:1}.cover-switch::-webkit-scrollbar{display:none}.cover-switch button{flex-shrink:0}
+body[data-cover="tapeDoctor"] .content{padding:0 24px;display:flex;flex-direction:column;justify-content:center;padding-top:45px;overflow:visible}
+body[data-cover="tapeDoctor"] h1{max-width:185px;font-size:24px;line-height:34px;color:#1A1A1A}
+body[data-cover="tapeDoctor"] .cover-subtitle{max-width:180px;font-size:17px;line-height:26px;margin:10px 0 16px;color:#006F8A;letter-spacing:0}
+body[data-cover="tapeDoctor"] .intro{max-width:178px;font-size:13px;line-height:22px;color:#666}
+body[data-cover="tapeDoctor"] .journey{max-width:178px;font-size:12px;line-height:20px;margin-top:16px;letter-spacing:0}
+body[data-cover="tapeDoctor"] .phone::before{background:none}
+body[data-cover="tapeDoctor"] .footer{background:none}
+body[data-cover="tapeDoctor"] .cover-image{object-position:center top}
+@media(max-height:650px){body[data-cover="tapeDoctor"] .content{padding-top:30px}body[data-cover="tapeDoctor"] h1{font-size:22px;line-height:30px}body[data-cover="tapeDoctor"] .cover-subtitle{margin:6px 0 10px}body[data-cover="tapeDoctor"] .journey{margin-top:10px}}
+
+/* 躺下小人：文字放在下方空白处，避开中央人物与听诊器。 */
+body[data-cover="resting"] .content{padding:0 25px 16px;display:flex;flex-direction:column;justify-content:flex-end;overflow:visible}
+body[data-cover="resting"] h1{font-size:24px;line-height:34px;color:#1A1A1A;text-shadow:0 1px 4px rgba(255,255,255,.4)}
+body[data-cover="resting"] .cover-subtitle{font-size:17px;line-height:25px;margin:8px 0 12px;letter-spacing:0;color:#006F8A}
+body[data-cover="resting"] .intro{font-size:13px;line-height:22px;max-width:300px;color:#333}
+body[data-cover="resting"] .journey{font-size:12px;line-height:18px;margin-top:12px;letter-spacing:0;color:#006F8A}
+body[data-cover="resting"] .phone::before{background:linear-gradient(180deg,rgba(255,255,255,.15),transparent 25%,transparent 58%,rgba(239,250,252,.8) 80%,rgba(239,250,252,.9))}
+body[data-cover="resting"] .footer{background:none;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+body[data-cover="resting"] .cover-image{object-position:center center}
+@media(max-height:650px){body[data-cover="resting"] .content{padding-bottom:10px}body[data-cover="resting"] .journey{margin-top:6px}body[data-cover="resting"] .cover-subtitle{margin-bottom:6px}}
+
+/* 医生完整显示于按钮上方；文字落在卷尺下方、人物左侧。 */
+body[data-cover="tapeDoctor"] .cover-image{height:calc(100% - 120px);object-fit:cover;object-position:center bottom}
+body[data-cover="tapeDoctor"] .phone{background:#f6f3ec}
+body[data-cover="tapeDoctor"] .content{justify-content:center;padding:70px 0 0 22px;overflow:visible}
+body[data-cover="tapeDoctor"] h1{max-width:185px;font-size:23px;line-height:32px}
+body[data-cover="tapeDoctor"] .cover-subtitle{max-width:172px;font-size:16px;line-height:24px;margin:9px 0 13px}
+body[data-cover="tapeDoctor"] .intro{max-width:168px;font-size:12px;line-height:21px}
+body[data-cover="tapeDoctor"] .journey{max-width:168px;font-size:11px;line-height:18px;margin-top:13px}
+body[data-cover="tapeDoctor"] .footer{padding-bottom:calc(24px + env(safe-area-inset-bottom));background:linear-gradient(0deg,#f6f3ec 70%,rgba(246,243,236,0))}
+@media(max-height:650px){body[data-cover="tapeDoctor"] .content{padding-top:40px}body[data-cover="tapeDoctor"] h1{font-size:21px;line-height:29px}body[data-cover="tapeDoctor"] .cover-image{height:calc(100% - 115px)}}
+
+/* 瑜伽方案沿用统一文字层级，置于上方留白，保留人物完整轮廓。 */
+body[data-cover="yoga2d"] .content,body[data-cover="yoga3d"] .content{padding:18px 25px 0;display:block}
+body[data-cover="yoga2d"] h1,body[data-cover="yoga3d"] h1{font-size:25px;line-height:35px}
+body[data-cover="yoga2d"] .cover-subtitle,body[data-cover="yoga3d"] .cover-subtitle{font-size:17px;line-height:25px;margin:9px 0 16px}
+body[data-cover="yoga2d"] .intro,body[data-cover="yoga3d"] .intro{font-size:13px;line-height:22px;max-width:290px}
+body[data-cover="yoga2d"] .journey,body[data-cover="yoga3d"] .journey{margin-top:14px;font-size:12px;line-height:18px}
+body[data-cover="yoga2d"] .phone::before,body[data-cover="yoga3d"] .phone::before{background:linear-gradient(180deg,rgba(255,255,255,.4),transparent 42%,transparent 78%,rgba(255,255,255,.5))}
+body[data-cover="yoga2d"] .cover-image{object-position:center bottom}
+@media(max-height:650px){body[data-cover="yoga2d"] .content,body[data-cover="yoga3d"] .content{padding-top:8px}body[data-cover="yoga2d"] .journey,body[data-cover="yoga3d"] .journey{margin-top:8px}}
+
+/* 运动与饮食方案：文字集中于上方留白，保留物品完整展示。 */
+body[data-cover="strength"] .content,body[data-cover="food"] .content,body[data-cover="food2"] .content{padding:22px 25px 0;display:block}
+body[data-cover="strength"] h1,body[data-cover="food"] h1,body[data-cover="food2"] h1{font-size:25px;line-height:35px}
+body[data-cover="strength"] .cover-subtitle,body[data-cover="food"] .cover-subtitle,body[data-cover="food2"] .cover-subtitle{font-size:17px;line-height:25px;margin:10px 0 15px;letter-spacing:0}
+body[data-cover="strength"] .intro,body[data-cover="food"] .intro,body[data-cover="food2"] .intro{max-width:285px;font-size:13px;line-height:22px}
+body[data-cover="strength"] .journey,body[data-cover="food"] .journey,body[data-cover="food2"] .journey{margin-top:14px;font-size:12px;line-height:18px}
+body[data-cover="strength"] .phone::before,body[data-cover="food"] .phone::before,body[data-cover="food2"] .phone::before{background:linear-gradient(180deg,rgba(255,255,255,.25),transparent 40%,transparent 75%,rgba(242,249,251,.65))}
+body[data-cover="strength"] .cover-image,body[data-cover="food"] .cover-image,body[data-cover="food2"] .cover-image{object-position:center center}
+@media(max-height:650px){body[data-cover="strength"] .content,body[data-cover="food"] .content,body[data-cover="food2"] .content{padding-top:6px}body[data-cover="strength"] .journey,body[data-cover="food"] .journey,body[data-cover="food2"] .journey{margin-top:8px}}
+
+/* 晨光舒展：上部左侧文案，不遮挡人物。 */
+body[data-cover="sunlight"] .content{padding:15px 25px 0;display:block}
+body[data-cover="sunlight"] h1{font-size:25px;line-height:35px}
+body[data-cover="sunlight"] .cover-subtitle{font-size:17px;line-height:25px;margin:9px 0 14px}
+body[data-cover="sunlight"] .intro{max-width:275px;font-size:13px;line-height:22px}
+body[data-cover="sunlight"] .journey{font-size:12px;margin-top:12px;line-height:18px}
+body[data-cover="sunlight"] .phone::before{background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.35) 26%,transparent 43%,transparent 78%,rgba(255,255,255,.6))}
+/* 鲜活日常：上部磨砂文字面板，避免复杂底图影响阅读。 */
+body[data-cover="fresh"] .content{flex:0 0 auto;overflow:visible;margin:15px 20px 0;padding:20px;border-radius:12px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.7)}
+body[data-cover="fresh"] h1{font-size:24px;line-height:34px}
+body[data-cover="fresh"] .cover-subtitle{font-size:16px;line-height:24px;margin:9px 0 13px}
+body[data-cover="fresh"] .intro{font-size:13px;line-height:22px;max-width:280px}
+body[data-cover="fresh"] .journey{font-size:12px;line-height:18px;margin-top:12px}
+body[data-cover="fresh"] .footer{margin-top:auto}
+body[data-cover="fresh"] .phone::before{background:linear-gradient(180deg,rgba(255,255,255,.1),transparent 55%,rgba(255,255,255,.65))}
+@media(max-height:650px){body[data-cover="fresh"] .content{margin-top:4px;padding:15px}body[data-cover="sunlight"] .content{padding-top:5px}}
+
+/* 鲜活日常：全屏背景，文字直接叠在上方渐变留白中。 */
+body[data-cover="fresh"] .content{flex:1;min-height:0;display:block;margin:0;padding:22px 25px 0;border:0;border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:hidden}
+body[data-cover="fresh"] .cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+body[data-cover="fresh"] .phone::before{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.82) 22%,rgba(255,255,255,.4) 37%,transparent 52%,transparent 76%,rgba(255,255,255,.7))}
+body[data-cover="fresh"] .footer{margin-top:0}
+@media(max-height:650px){body[data-cover="fresh"] .content{margin:0;padding:8px 25px 0}}
+
+/* 视觉手册30–40页：清晰层级、左对齐、标题1.2–1.35倍及正文1.5倍行距。 */
+.content{font-family:"方正准圆简体","FZZhunYuan-M02S","Source Han Sans SC","Noto Sans CJK SC","PingFang SC",sans-serif;text-align:left}
+body[data-style][data-cover] .content .copy-eyebrow{margin:0 0 14px;font-size:12px;font-weight:400;line-height:18px;letter-spacing:0;color:#666}
+body[data-style][data-cover] .content h1{max-width:100%;margin:0 0 18px;font-family:inherit;font-size:22px;font-weight:500;line-height:30px;letter-spacing:0;color:#1A1A1A;text-shadow:none;word-break:normal;line-break:strict}
+body[data-style][data-cover] .content .intro{max-width:100%;margin:0;font-size:13px;font-weight:400;line-height:21px;letter-spacing:0;color:#666;line-break:strict}
+body[data-cover="resting"] .content{padding-bottom:18px}
+body[data-cover="fresh"] .phone::before{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.82) 25%,rgba(255,255,255,.35) 40%,transparent 54%,transparent 76%,rgba(255,255,255,.7))}
+@media(max-height:650px){body[data-style][data-cover] .content h1{font-size:20px;line-height:27px;margin-bottom:12px}body[data-style][data-cover] .content .copy-eyebrow{margin-bottom:9px}}
+
+body[data-style][data-cover] .content .intro{font-size:12px;line-height:21px}
+.medical-credit{margin:16px 0 0;font-size:11px;font-weight:400;line-height:18px;letter-spacing:0;color:#666}
+
+/* 副标题与分点说明：统一所有封面文字层级。 */
+.cover-support{margin:0 0 15px;font-size:12px;font-weight:600;line-height:21px;letter-spacing:0;color:#333}
+.cover-facts{list-style:disc;margin:0;padding:0 0 0 13px;color:#666;font-size:11px;font-weight:400;line-height:20px;letter-spacing:0}
+.cover-facts li{padding-left:2px;margin:0 0 5px}.cover-facts li::marker{font-size:8px;color:#84949a}
+body[data-cover="sunlight"] .phone::before{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.84) 25%,rgba(255,255,255,.4) 40%,transparent 54%,transparent 78%,rgba(255,255,255,.65))}
+
+/* 收紧封面文字节奏 */
+body[data-style][data-cover] .content h1{letter-spacing:-.5px;line-height:28px;margin-bottom:13px}
+.cover-support{letter-spacing:-.2px;line-height:19px;margin-bottom:11px}
+.cover-facts{letter-spacing:-.1px;line-height:18px}.cover-facts li{margin-bottom:3px}
+@media(max-height:650px){body[data-style][data-cover] .content h1{line-height:25px;margin-bottom:11px}}
+
+/* 封面排版：苹方、品牌蓝标题、次要文字灰；副标题按语意分行。 */
+body{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif}
+body[data-style][data-cover] .content{font-family:inherit}
+body[data-style][data-cover] .content h1{color:#477A85;font-size:22px;font-weight:500;line-height:31px;letter-spacing:0;margin:0 0 12px}
+body[data-style][data-cover] .content .cover-support{max-width:100%;margin:0;font-size:14px;font-weight:400;line-height:22px;letter-spacing:0;color:#666666;text-wrap:pretty}
+.cover-support span{display:block}
+
+/* 健康食光2：主标题与副标题统一靠右。 */
+body[data-style][data-cover="food2"] .content h1,
+body[data-style][data-cover="food2"] .content .cover-support{text-align:right}
+
+/* 与主标题统一的低饱和蓝绿色。 */
+body[data-style][data-cover] .cover-start{background:#477A85;color:#FFFFFF}
+body[data-style][data-cover] .cover-start:active{background:#3B6973}
+body[data-style][data-cover] .cover-start:focus-visible{outline-color:#477A85}
+
+/* 健康食光2：文字整体右移 9px，右侧保留 16px 留白。 */
+body[data-style][data-cover="food2"] .content{padding-right:16px}
+
+
+/* 标题旁使用品牌手册中的熊医生，高度与标题行高一致。 */
+.cover-heading{display:inline-flex;align-items:center;gap:8px;vertical-align:top}
+.cover-heading__bear{display:block;height:31px;width:auto;object-fit:contain;flex:none}
+
+
+/* 四款封面恢复原先标题蓝与卓正品牌蓝按钮。 */
+body[data-style][data-cover]:is([data-cover="original"],[data-cover="bear3d"],[data-cover="resting"],[data-cover="yoga3d"]) .content h1{color:#007F9E}
+body[data-style][data-cover]:is([data-cover="original"],[data-cover="bear3d"],[data-cover="resting"],[data-cover="yoga3d"]) .cover-start{background:#009BBF}
+body[data-style][data-cover]:is([data-cover="original"],[data-cover="bear3d"],[data-cover="resting"],[data-cover="yoga3d"]) .cover-start:active{background:#007C99}
+body[data-style][data-cover]:is([data-cover="original"],[data-cover="bear3d"],[data-cover="resting"],[data-cover="yoga3d"]) .cover-start:focus-visible{outline-color:#009BBF}
+
+/* 开始按钮：位置固定，轻微变亮。 */
+body[data-style][data-cover] .cover-start{animation:none}
+body[data-style][data-cover] .cover-start .start-arrow{animation:none}
+body[data-style][data-cover] .cover-start:active{animation:none;transform:scale(.98);box-shadow:none}
+@media(prefers-reduced-motion:reduce){body[data-style][data-cover] .cover-start,body[data-style][data-cover] .cover-start .start-arrow{animation:none}body[data-style][data-cover] .cover-start:active{transform:none}}
+
+/* 当前演示仅展示健康食光2，保留其他封面配置供后续恢复。 */
+.cover-switch{display:none}
+
+/* 参考图的装饰叠层：渐变、弧线、光芒与说明标签。 */
+body[data-style][data-cover="food2"] .phone::before{background:linear-gradient(180deg,rgba(237,247,250,.92),rgba(237,247,250,.78) 25%,rgba(237,247,250,.35) 42%,transparent 57%,transparent 78%,rgba(242,248,250,.4))}
+body[data-style][data-cover="food2"] .content{padding:12px 22px 0;text-align:center;overflow:visible}
+body[data-style][data-cover="food2"] .content h1{position:relative;text-align:center;font-size:26px;line-height:35px;margin:0 auto 18px;padding:0 0 15px;max-width:310px}
+body[data-style][data-cover="food2"] .cover-heading{justify-content:center;align-items:flex-end;gap:8px}
+.cover-heading__text{display:block}
+body[data-style][data-cover="food2"] .cover-heading__bear{margin-bottom:2px}
+body[data-style][data-cover="food2"] .content h1::before{content:"";position:absolute;right:14px;top:2px;width:25px;height:25px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%23F4D46A' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='m5 13 2-8m8 13L26 5m-6 22 8-3'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+body[data-style][data-cover="food2"] .content h1::after{content:"";display:block;position:absolute;bottom:0;left:0;width:100%;height:13px;background:center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 13' preserveAspectRatio='none'%3E%3Cpath d='M3 10C70-9 136 21 307 3' fill='none' stroke='%23B5CF91' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");pointer-events:none}
+body[data-style][data-cover="food2"] .content .cover-support{text-align:center;max-width:310px;margin:0 auto;font-size:13px;line-height:21px;text-wrap:pretty}
+.cover-benefits{display:flex;justify-content:center;gap:7px;list-style:none;margin:17px 0 0;padding:0}
+.cover-benefits li{display:flex;align-items:center;justify-content:center;gap:5px;flex:1;min-width:0;padding:10px 4px;border:1px solid rgba(255,255,255,.8);border-radius:24px;background:rgba(255,255,255,.78);font-size:11px;line-height:16px;color:#477A85;white-space:nowrap}
+.cover-benefits svg{width:19px;height:19px;flex:none;color:#399984}
+body[data-style][data-cover="food2"] .footer{padding:16px 24px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(242,248,250,.68),transparent)}
+body[data-style][data-cover="food2"] .cover-start{height:48px;border:0;border-radius:26px;background:#009BBF;font-size:15px;font-weight:500;color:#fff}
+body[data-style][data-cover="food2"] .cover-start:active{background:#007C99}
+body[data-style][data-cover="food2"] .cover-start:focus-visible{outline-color:#009BBF}
+.cover-reassurance{display:flex;justify-content:center;align-items:center;gap:6px;margin:13px 0 0;font-size:11px;line-height:18px;color:#596C76}
+.cover-reassurance svg{width:17px;height:17px;flex:none}
+@media(max-height:650px){body[data-style][data-cover="food2"] .content{padding-top:0}body[data-style][data-cover="food2"] .content h1{font-size:23px;line-height:30px;margin-bottom:12px}.cover-benefits{margin-top:12px}.cover-benefits li{padding-top:7px;padding-bottom:7px}}
+
+/* 使用参考图手写标题的原字形，其余文字沿用参考图的无衬线层级。 */
+body[data-style][data-cover="food2"] .content h1{max-width:260px;padding-bottom:12px;margin-bottom:12px}
+.cover-reference-title{display:block;width:100%;height:auto;margin:0 auto;object-fit:contain}
+body[data-style][data-cover="food2"] .content .cover-support{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;max-width:100%;color:#405667;line-height:18px;font-size:11px;font-weight:400}
+.cover-support strong{display:block;font-family:inherit;font-size:13px;font-weight:500;line-height:19px;margin-bottom:4px}
+.cover-support>span{font-family:inherit;font-size:11px;font-weight:400;line-height:18px}
+body[data-style][data-cover="food2"] .cover-start:active{animation:none;transform:none;filter:brightness(.95)}
+
+/* 开始填写按钮宽度缩短20%，保持居中。 */
+body[data-style][data-cover="food2"] .cover-start{width:80%;margin-left:auto;margin-right:auto}
+
+/* 按钮即时响应悬停，移开恢复；不再循环变亮。 */
+body[data-style][data-cover="food2"] .cover-start{animation:none;filter:brightness(1);transition:none}
+body[data-style][data-cover="food2"] .cover-start:hover{filter:brightness(1.16)}
+body[data-style][data-cover="food2"] .cover-start:active{filter:brightness(1.16);transform:none}
+/* 三枚说明标签收紧尺寸。 */
+body[data-cover="food2"] .cover-benefits{gap:6px;margin-top:13px}
+body[data-cover="food2"] .cover-benefits li{flex:0 1 auto;gap:4px;padding:6px 9px;font-size:10px;line-height:14px;border-radius:18px}
+body[data-cover="food2"] .cover-benefits svg{width:15px;height:15px}
+
+/* 删除守护文案后保留原占位，按钮仍处于原来的高度。 */
+body[data-style][data-cover="food2"] .footer::after{content:"";display:block;height:31px}
+
+/* 本地试排：文字上移，健康食光2底图下移。 */
+body[data-style][data-cover="food2"] .content>h1,
+body[data-style][data-cover="food2"] .content>.cover-support,
+body[data-style][data-cover="food2"] .content>.cover-benefits{transform:translateY(-10px)}
+body[data-style][data-cover="food2"] .cover-image{transform:translateY(18px)}
+
+/* 封面说明放大一档，三枚标签向上收紧。 */
+body[data-style][data-cover="food2"] .content .cover-support{font-size:13px;line-height:21px;max-width:280px;margin-left:auto;margin-right:auto}
+body[data-style][data-cover="food2"] .content>.cover-benefits{margin-top:0}
+
+/* 封面说明单行呈现，左上角使用卓正品牌标志。 */
+body[data-style][data-cover="food2"] .content .cover-support{font-size:clamp(9px,2.93vw,11px);line-height:19px;max-width:none;white-space:nowrap;letter-spacing:-.1px}
+.cover-brand-logo{display:block;width:112px;height:auto;object-fit:contain}
+
+/* 封面微调：说明放大、标签下移、底图上移。 */
+body[data-style][data-cover="food2"] .content .cover-support{font-size:12px;line-height:20px;letter-spacing:-.25px}
+body[data-style][data-cover="food2"] .content>.cover-benefits{margin-top:8px}
+body[data-style][data-cover="food2"] .cover-image{transform:translateY(4px)}
+body[data-style][data-cover="food2"] .cover-start::before{content:"";position:absolute;left:-15px;top:-14px;width:26px;height:26px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%23F4D46A' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='m5 13 2-8m8 13L26 5m-6 22 8-3'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+
+/* 黄色点缀向外展开，短端朝向按钮。 */
+body[data-style][data-cover="food2"] .cover-start::before{transform:rotate(-90deg)}
+</style></head><body><main class="phone"><div class="header"><img class="cover-brand-logo" src="distinct-healthcare-logo.png" alt="卓正医疗" width="112" height="35"><div class="cover-switch" role="group" aria-label="切换封面图片"><button type="button" data-cover="original" aria-pressed="true">原版</button><button type="button" data-cover="bear3d" aria-pressed="false">3D小熊</button><button type="button" data-cover="resting" aria-pressed="false">躺下小人</button><button type="button" data-cover="yoga3d" aria-pressed="false">3D瑜伽女生</button><button type="button" data-cover="food" aria-pressed="false">健康食光</button><button type="button" data-cover="food2" aria-pressed="false">健康食光2</button><button type="button" data-cover="sunlight" aria-pressed="false">晨光舒展</button><button type="button" data-cover="fresh" aria-pressed="false">鲜活日常</button></div></div><section class="content"><h1><img class="cover-reference-title" src="cover-handwritten-title.png" alt="你的健康，值得被认真对待" width="647" height="223"></h1><p class="cover-support">1 分钟填写问卷，分析你的体重，获取健康评估报告</p><ul class="cover-benefits" aria-label="健康评估特点"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg><span>科学评估</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 6v6c0 5 8.5 9 8.5 9s8.5-4 8.5-9V6Z"/><path d="m8 12 3 3 5-6"/></svg><span>深度分析</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5v18h14V8Z"/><path d="M14 3v5h5M8 12h8M8 16h5"/></svg><span>定制建议</span></li></ul><img class="cover-image" fetchpriority="high" decoding="async" src="cover-tree-shadow-clean.webp" alt="健康食光2插画"></section><footer class="footer"><button class="start cover-start" id="start"><span>开始填写</span><span class="start-arrow" aria-hidden="true">→</span></button><p class="status" id="status"></p></footer></main>
+<script>
+'use strict';
+var privacyAccepted=false,loginAccepted=false;
+document.body.dataset.style='premium';
+document.body.dataset.cover='food2';
+var coverVariants={original:{src:'cover-weight-illustration-v2-clean.webp',alt:'减重主题无文字插画'},bear3d:{src:'cover-bear-3d-clean.webp',alt:'3D小熊称体重插画'},resting:{src:'cover-resting-person-clean.webp',alt:'听诊器与躺下小人医疗插画'},yoga3d:{src:'cover-yoga-3d.webp',alt:'3D瑜伽女生插画'},food:{src:'cover-sports-meal-bag.webp?v=20261218',alt:'运动餐包场景插画'},food2:{src:'cover-tree-shadow-clean.webp',alt:'健康食光2插画'},sunlight:{src:'cover-sunlight-small-cup.webp',alt:'晨光中瑜伽女生与健康生活插画'},fresh:{src:'cover-fresh-no-lemon.webp?v=20261218',alt:'去杯中柠檬封面'}};
+var coverCache={},coverRequest=0;
+function loadCover(key,priority){
+  if(coverCache[key])return coverCache[key];
+  coverCache[key]=new Promise(function(resolve,reject){
+    var picture=new Image();picture.decoding='async';picture.fetchPriority=priority||'low';
+    picture.onload=function(){var ready=picture.decode?picture.decode().catch(function(){}):Promise.resolve();ready.then(function(){resolve(picture);});};
+    picture.onerror=function(){delete coverCache[key];reject(new Error('Cover unavailable'));};
+    picture.src=coverVariants[key].src;
+  });
+  return coverCache[key];
+}
+function preloadNearby(key){
+  var keys=Object.keys(coverVariants),at=keys.indexOf(key);
+  var next=[keys[(at+1)%keys.length],keys[(at-1+keys.length)%keys.length]];
+  return next.reduce(function(chain,item){return chain.then(function(){return loadCover(item,'low').catch(function(){});});},Promise.resolve());
+}
+function selectCover(key){
+  if(!coverVariants[key])key='original';
+  var request=++coverRequest;
+  return loadCover(key,'high').then(function(){
+    if(request!==coverRequest)return;
+    document.body.dataset.cover=key;
+    var picture=document.querySelector('.cover-image');picture.src=coverVariants[key].src;picture.alt=coverVariants[key].alt;
+    document.querySelectorAll('[data-cover]').forEach(function(button){button.setAttribute('aria-pressed',String(button.dataset.cover===key));});
+    try{sessionStorage.setItem('zz:referralCoverImage',key);}catch(e){}
+    /* 仅展示健康食光2时，不预加载已隐藏的封面。 */
+  }).catch(function(){});
+}
+document.querySelectorAll('[data-cover]').forEach(function(button){button.onclick=function(){selectCover(button.dataset.cover);};});
+selectCover('food2');
+document.getElementById('start').onclick=function(){location.href='questionnaire.html?state=new&guest=1&referral=1';};
+</script></body></html>

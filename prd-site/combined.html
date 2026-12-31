@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>科学减重 · PRD 文档</title>
+<style>
+  :root{
+    --bg:#eef2f4; --card:#fff; --ink:#1a1a1a; --muted:#8a959e;
+    --brand:#009bbf; --brand-soft:#e8f7fb; --accent:#007c99;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei",sans-serif;
+    background:var(--bg);display:flex;flex-direction:column;
+  }
+  header{
+    flex-shrink:0;background:#fff;border-bottom:1px solid #e4e9ec;
+    padding:0 24px;display:flex;align-items:center;gap:20px;height:60px;
+    box-shadow:0 2px 10px rgba(16,42,54,.05);z-index:10;
+  }
+  .brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+  .brand .mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--brand),#00c2b8);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px}
+  .brand b{font-size:15px;color:var(--ink);white-space:nowrap}
+  .tabs{display:flex;gap:6px;margin-left:12px;flex:1;min-width:0;overflow-x:auto}
+  .tab{
+    padding:8px 16px;border-radius:8px;font-size:14px;font-weight:550;color:#4a5560;
+    cursor:pointer;border:1px solid transparent;background:transparent;white-space:nowrap;transition:.15s;
+  }
+  .tab:hover{background:var(--brand-soft)}
+  .tab.active{background:var(--brand);color:#fff;box-shadow:0 3px 10px rgba(0,155,191,.25)}
+  .req{font-size:12px;color:var(--muted);white-space:nowrap}
+  .frames{flex:1;min-height:0;position:relative}
+  iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:var(--bg)}
+  iframe.active{display:block}
+  @media(max-width:720px){
+    header{height:auto;flex-wrap:wrap;padding:10px 14px;gap:10px}
+    .tabs{margin-left:0;order:3;width:100%}
+    .req{margin-left:auto}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="mark">P</div><b>科学减重 · PRD</b></div>
+  <div class="tabs">
+    <button class="tab active" data-t="quiz">随访评估问卷</button>
+    <button class="tab" data-t="report">减重评估报告</button>
+  </div>
+  <span class="req">REQ-WL-PLAN-04 / 05</span>
+</header>
+<div class="frames">
+  <iframe id="f-quiz" class="active" src="index.html" title="随访评估问卷"></iframe>
+  <iframe id="f-report" src="report.html" title="减重评估报告"></iframe>
+</div>
+<script>
+  document.querySelectorAll('.tab').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(b){ b.classList.remove('active'); });
+      document.querySelectorAll('iframe').forEach(function(f){ f.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('f-' + btn.dataset.t).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
